@@ -71491,7 +71491,7 @@
       "doc_id": "cafe1000_publishheadofficelibrary_doc_data_classification_policy",
       "entry_id": "cafe1000-publishheadofficelibrary-doc-data-classification-poli",
       "title": "Data Classification Policy & Taxonomy Reference",
-      "summary": "# Data Classification Policy & Taxonomy Reference ## 1. Classification Terminology | Term | Definition | | --- | --- | | Public | Freely shareable operational data presenting zero regulatory or commercial risk if disclosed. | | Internal | Standard operational and pipeline data available across all 60 authenticated `user_accounts`. | | Confidential | Sensitive corporate terms, lease agreements, ...",
+      "summary": "# Data Classification Policy & Taxonomy Reference ## 1. Classification Terminology | Term | Definition | | --- | --- | | Public | Freely shareable operational data presenting zero regulatory or commercial risk if disclosed. | | Internal | Standard operational and pipeline data available across all 60 authenticated `user_accounts`. | | Restricted Corporate | Sensitive corporate terms, lease agreements, ...",
       "provenance": {
         "event_id": "evt_34_publish_head_office_library",
         "instruction_index": 106,

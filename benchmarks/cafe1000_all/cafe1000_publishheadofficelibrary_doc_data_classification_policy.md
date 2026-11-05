@@ -6,7 +6,7 @@
 | --- | --- |
 | Public | Freely shareable operational data presenting zero regulatory or commercial risk if disclosed. |
 | Internal | Standard operational and pipeline data available across all 60 authenticated `user_accounts`. |
-| Confidential | Sensitive corporate terms, lease agreements, and proprietary formulas restricted by business role. |
+| Restricted Corporate | Sensitive corporate terms, lease agreements, and proprietary formulas restricted by business role. |
 | Restricted | High-liability PII, PCI, or payroll data subject to statutory controls, encryption, and audit tracking. |
 
 ## 2. Classification Tiers & Security Controls
@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | `PUB` | Public | 16 `menu_items`, 4 `menu_lines`, published price lists. | No |
 | `INT` | Internal | Operational inventory, 18 `data_pipelines`, 54 `dataset_registry` rows. | No |
-| `CNF` | Confidential | 40 `contracts`, 26 `leases`, 12 `franchise_agreements`, wholesale terms. | Conditional |
+| `CNF` | Restricted Corporate | 40 `contracts`, 26 `leases`, 12 `franchise_agreements`, wholesale terms. | Conditional |
 | `RST` | Restricted (PII/PCI) | 1,200 `web_customers`, 800 `loyalty_members`, 112 `employees`, 480 `gift_cards`. | Yes |
 
 ## 3. Metrics & Monitoring Formulas
