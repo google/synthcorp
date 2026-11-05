@@ -1,0 +1,21 @@
+# SynthCorp .gitignore
+
+# Database binaries (distributed via GitHub Releases)
+*.db
+*.sqlite
+*.sqlite3
+
+# Release archives
+*.tar.gz
+*.zip
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS and environment
+.DS_Store
+.venv/
+env/

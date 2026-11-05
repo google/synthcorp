@@ -1,0 +1,32 @@
+{"task_id": "clean-baseline-temperature_readings", "question": "Break our temperature readings down by within range, showing how many fall into each."}
+{"task_id": "clean-baseline-water_filter_changes", "question": "Break our water filter changes down by filter, showing how many fall into each."}
+{"task_id": "clean-baseline-weekly_store_sales_summary", "question": "Break our weekly store sales summaries down by receipt count, showing how many fall into each and their total net sales."}
+{"task_id": "hint-000", "question": "What was our drink revenue from completed counter sales each business day over the first two weeks?"}
+{"task_id": "hint-028", "question": "Based on everything we rang up over the first two weeks, rank our ingredients by how much our recipes say we should have used, with each in its own unit and counting every unit sold, not just every ticket line."}
+{"task_id": "hint-150", "question": "For each ingredient we've bought, how much have we actually received from suppliers versus how much have they billed us for (in its own unit), and what's the billed dollar value? Rank by billed dollars, highest first."}
+{"task_id": "hint-151", "question": "As things stand now, what is the dollar value of the stock we track as inventory in each storage location?"}
+{"task_id": "hint-224", "question": "For each business day, how much did online orders bring in before tax, split between delivery and pickup?"}
+{"task_id": "hint-238", "question": "For the 2026-08-01 to 2026-08-14 pay period, rank each employee by the hours payroll will pay them for, based on the time they actually clocked rather than what they were rostered for."}
+{"task_id": "hint-282", "question": "For each employee who opened a register, what was the net cash over or short on the drawers they opened across all business days, and on how many of those shifts did the drawer come up short?"}
+{"task_id": "hint-1274", "question": "For each day of the Double Points campaign, how many paid counter sales by loyalty members qualified for the bonus, what did those sales bring in at the prices actually charged, and how many points should those members have earned in total, counting both base and bonus points?"}
+{"task_id": "hint-2121", "question": "For each piece of equipment, what have we spent on maintenance jobs that are finished, whether they were logged as completed or closed out, and which service vendor did the work?"}
+{"task_id": "hint-2836", "question": "For each product we threw out because of the walk-in fridge temperature excursion, what quantity did we lose and what was it worth, ranked from most to least costly?"}
+{"task_id": "hint-2837", "question": "For each refrigeration unit, how many temperature checks did our food-safety monitoring record as outside that unit's safe holding range, and what was the hottest of those readings?"}
+{"task_id": "hint-3467", "question": "For each employee, how much did they receive from the tip pool over the August 1–14 pay period, ranked from highest to lowest, including staff who received nothing?"}
+{"task_id": "llmprobe-001", "question": "For each corporate catering client, what is the total value of the food and drink we've sold them across all their catering orders, ranked highest first?"}
+{"task_id": "llmprobe-002", "question": "Rank our corporate catering accounts by how much food and drink revenue their booked catering orders brought in, counting every unit ordered."}
+{"task_id": "llmprobe-005", "question": "How did net sales and receipt volume split across sales channels for the week of August 8 through August 14?"}
+{"task_id": "llmprobe-006", "question": "How many voided receipts did the daily audit record on each day from August 1 through August 14?"}
+{"task_id": "llmprobe-007", "question": "What was the net movement in our bank account on each day of the two-week period ending August 14, the same cutoff as the register reconciliations?"}
+{"task_id": "llmprobe-012", "question": "For each business day, how much money did we take in by payment method on sales that actually went through, leaving voided tickets out?"}
+{"task_id": "llmprobe-014", "question": "Rank our ten best-selling menu items by the dollars they actually brought in, leaving out any tickets that were voided at the register."}
+{"task_id": "llmprobe-024", "question": "For each business day, how far over or short was the store's cash once both registers' drawers are netted against each other, and which days did the store come out short overall?"}
+{"task_id": "composed-l0-21655614", "question": "For card settlements on sales made in the first trading week, what was the average processing fee per settlement?"}
+{"task_id": "composed-l0-ed8d0b58", "question": "Of the grinder calibrations taken after the burr replacement was completed, what percentage by count have a grind setting recorded?"}
+{"task_id": "composed-l1-fa979963", "question": "For ingredients we track as inventory, what's the average quantity on hand per ingredient?"}
+{"task_id": "composed-l2-04e20b8f", "question": "Looking at lines on completed counter receipts, how does the average line total per line differ by milk choice?"}
+{"task_id": "composed-l2-3997e2cf", "question": "Since milk choices went live, how does the average quantity per drink sales line vary by milk choice?"}
+{"task_id": "composed-l2-51ab2b9b", "question": "Give me a weekly count of our catering booking posting entries."}
+{"task_id": "composed-l2-697df89f", "question": "Split by payment method, what are total completed ticket sales net of refunds across our finalized, paid counter sale receipts?"}
+{"task_id": "composed-l3-6bfc900e", "question": "Supplier by supplier, what percentage of our inventory-tracked ingredients by count have a quantity on hand recorded?"}
+{"task_id": "nested-d3-115ab2d0", "question": "Between August 1 and 14, on which business day did we bring in the least pre-tax net sales from settled, non-voided counter tickets per staff hour actually worked on the clock, with unpaid breaks taken out?"}

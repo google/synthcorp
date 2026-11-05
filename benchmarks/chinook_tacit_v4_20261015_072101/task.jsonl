@@ -1,0 +1,28 @@
+{"task_id": "clean-baseline-playlist_track", "question": "How many playlist tracks do we have on file?"}
+{"task_id": "clean-baseline-track", "question": "How many tracks do we have on file?"}
+{"task_id": "clean-baseline-customer", "question": "Break our customers down by company, showing how many fall into each."}
+{"task_id": "clean-baseline-employee", "question": "Break our employees down by reports to, showing how many fall into each."}
+{"task_id": "hint-000", "question": "Break down our recognized revenue and units sold for each month, split between video content and audio content."}
+{"task_id": "hint-001", "question": "How many open, genuine customer accounts does each of our support agents currently have in their book, ranked from largest book to smallest?"}
+{"task_id": "hint-177", "question": "What is our recognized revenue by music genre, ranked from highest to lowest, with each genre credited only for the tracks it actually sold?"}
+{"task_id": "hint-178", "question": "Rank our billing countries by recognized book revenue across the whole trading period on record, highest first."}
+{"task_id": "hint-229", "question": "How many genuine, still-open customer accounts does each sales support agent currently have in their book, ranked from largest to smallest?"}
+{"task_id": "hint-294", "question": "For each support rep, how many genuine customers that are still open do they look after right now, leaving out closed accounts and internal test accounts?"}
+{"task_id": "hint-672", "question": "Rank our billing countries by recognized revenue, meaning only the money we actually kept: leave out anything refunded to customers outside the store system and any internal test purchases."}
+{"task_id": "llmprobe-005", "question": "How many genuine customers with still-open accounts does each support agent currently have on their book?"}
+{"task_id": "llmprobe-008", "question": "For each support rep, how many customer accounts are on their book, counting closed accounts but leaving out the IT team's automated checkout-testing accounts?"}
+{"task_id": "llmprobe-010", "question": "For August 2026, how much did genuine paying customers spend in each billing country, leaving out our internal automated checkout test accounts?"}
+{"task_id": "llmprobe-011", "question": "What was our book revenue in August 2026 by billing country, ranked from highest to lowest?"}
+{"task_id": "llmprobe-014", "question": "What did actual paying customers spend with us in August 2026, broken down by billing country and ranked from highest to lowest?"}
+{"task_id": "llmprobe-015", "question": "What was our recognized revenue by billing country for August 2026, ranked from highest to lowest?"}
+{"task_id": "composed-l0-0458cfa2", "question": "Out of the invoices that count toward recognized revenue, what share by number of invoices has a total recorded?"}
+{"task_id": "composed-l1-0c5bf6a7", "question": "On average, what does a single recognized storefront invoice come to?"}
+{"task_id": "composed-l1-3c136f24", "question": "Summed across every invoice that counts toward recognized revenue, what do the invoice totals add up to?"}
+{"task_id": "composed-l1-5900b437", "question": "What does the typical invoice from a genuine customer total, on average per invoice?"}
+{"task_id": "composed-l1-c600b1c5", "question": "Orders attributed to the Back to School promotion: what's the average total per order?"}
+{"task_id": "composed-l2-61c31ccc", "question": "All told, how much line revenue have our track sales to real customers brought in?"}
+{"task_id": "nested-d2-5c42dc6f", "question": "How much Back to School promotion revenue came from countries whose eligible email-blast audience was above the per-country average?"}
+{"task_id": "nested-d2-32382832", "question": "What share of all genuine customers on record is eligible to receive the Back to School blast?"}
+{"task_id": "nested-d2-664aa98f", "question": "For each support agent, what share of the genuine shopper accounts ever assigned to them, closed ones included, is still open today?"}
+{"task_id": "nested-d2-5b6c2f8a", "question": "On average, how many track purchase lines does a real customer order contain?"}
+{"task_id": "nested-d3-f29f07dc", "question": "How many orders credited to the Back to School promotion came from countries where the share of real customer accounts, including closed accounts and excluding internal testing accounts, that were eligible for the email blast is above the per-country average?"}

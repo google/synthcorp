@@ -1,0 +1,53 @@
+{"task_id": "tacit-rule-policies-status", "question": "Break the policies down by line of business, counting only the entries that are still live rather than retired or cancelled."}
+{"task_id": "clean-baseline-policy_coverages", "question": "Break our policy coverages down by coverage, showing how many fall into each."}
+{"task_id": "clean-baseline-claim_payments", "question": "Break our claim payments down by payee, showing how many fall into each and their total payment amount."}
+{"task_id": "clean-baseline-work_orders", "question": "Break our work orders down by status, showing how many fall into each and their total authorized amount."}
+{"task_id": "clean-baseline-policy_endorsements", "question": "Break our policy endorsements down by endorsement, showing how many fall into each."}
+{"task_id": "clean-baseline-agents", "question": "Break our agents down by state, showing how many fall into each."}
+{"task_id": "clean-baseline-repair_vendors", "question": "Break our repair vendors down by state, showing how many fall into each."}
+{"task_id": "clean-baseline-coverage_catalog", "question": "Break our coverage catalogs down by line of business, showing how many fall into each."}
+{"task_id": "hint-001", "question": "For each statement month and line of business, what commission should our agents have earned at the rates in our agency commission schedule, applied to the collected premium on their statements, and how does that compare with the commission actually posted?"}
+{"task_id": "hint-100", "question": "For each coverage, how much have we set aside in reserves on genuine policyholder claims versus the payment amounts actually disbursed against those same claim lines, and what gap remains between the two?"}
+{"task_id": "hint-133", "question": "For each month and line of business, what is the net commission effect of mid-term policy endorsements on our agents at the current standard rates (10% Auto, 12% Homeowners), with premium reductions from endorsements offsetting the increases?"}
+{"task_id": "hint-547", "question": "For customers who sent us lump-sum lockbox or bulk EFT payments, what open invoice balance is still unpaid after their cash is applied under our cash-application policy, split by Personal Auto versus Homeowners, alongside the open balance before the cash and the amount of cash applied to each line?"}
+{"task_id": "hint-556", "question": "For each line of business, how many of our policies are renewal terms carried over from an earlier policy, and how much premium did they write, split by where each renewal term stands now (active, cancelled, expired, or renewed again)?"}
+{"task_id": "hint-557", "question": "For the policies we've cancelled, how much of the premium did we actually earn before each one went off the books, and how much unearned premium came back, broken out by line of business and state?"}
+{"task_id": "hint-3476", "question": "For vehicles newly bound since the telematics rating engine went live, what share opted into telematics in each state, and what average discount are the participating vehicles getting?"}
+{"task_id": "hint-3552", "question": "For each state, of the vehicles we've bound since the telematics rating launch on September 17 at 8am, what share received a telematics discount, and what was the typical discount among those who got one?"}
+{"task_id": "llmprobe-002", "question": "What is our GAAP incurred loss by month the loss occurred, counting the loss amount only and not adjusting expense?"}
+{"task_id": "llmprobe-003", "question": "How does our GAAP paid loss split across payee types (insured, vendor, third party)?"}
+{"task_id": "llmprobe-005", "question": "For each coverage type, how much have we actually paid out on genuine policyholder claims, leaving out the synthetic claims the engineering QA audits inject, ranked from largest to smallest?"}
+{"task_id": "llmprobe-007", "question": "If we apply all the lockbox and bulk EFT lump-sum cash against each customer's unpaid invoices under our cash application policy, how much of that cash lands on Auto invoices versus Homeowners invoices?"}
+{"task_id": "llmprobe-015", "question": "Once each customer's lockbox and bulk EFT remittances are applied to their unpaid invoices under our cash application policy, how much unpaid balance is left on Auto invoices versus Homeowners invoices?"}
+{"task_id": "llmprobe-029", "question": "What is our telematics adoption rate among vehicles eligible for the program, broken down by state?"}
+{"task_id": "llmprobe-032", "question": "For each customer state, how much lump-sum lockbox and bulk EFT cash have we taken in, and how much do those same remitting customers still owe on their unpaid premium invoices?"}
+{"task_id": "llmprobe-037", "question": "Across our current book, how many insured vehicles and dwellings do we cover in each state, and what is their combined insured value?"}
+{"task_id": "composed-l0-05e17b7e", "question": "Counting claim lines on genuine policyholder claims, what percentage have a reserve recorded?"}
+{"task_id": "composed-l0-23ac43dc", "question": "For each state, what percentage of our production policyholder claims, counted individually, have a total incurred loss recorded?"}
+{"task_id": "composed-l1-367d19c9", "question": "How much loss adjustment expense does a genuine policyholder claim carry on average?"}
+{"task_id": "composed-l1-3a350597", "question": "Across all our pro-rated endorsement adjustment invoices, what is the total amount billed on paid invoices?"}
+{"task_id": "composed-l1-5f364203", "question": "What's the average reserve carried by a claim line on a genuine policyholder claim?"}
+{"task_id": "composed-l1-607772cc", "question": "Per payment on a genuine policyholder claim, what's the average amount paid?"}
+{"task_id": "composed-l1-76e1107c", "question": "How many genuine policyholder claims are on record?"}
+{"task_id": "composed-l1-c5ebabc2", "question": "Give me the average amount due per pro-rated endorsement adjustment invoice."}
+{"task_id": "composed-l2-015d4d97", "question": "Show how the average incurred loss per production policyholder claim varies from state to state."}
+{"task_id": "composed-l2-23b4b913", "question": "Looking at open invoices eligible for lump-sum cash application, how does the average outstanding amount per invoice vary by endorsement type?"}
+{"task_id": "composed-l2-2feb043b", "question": "State by state, how does the average amount due per open, partially paid and past-due invoice compare?"}
+{"task_id": "composed-l2-32b69aff", "question": "Break out the average loss adjustment expense per genuine policyholder claim by policy status."}
+{"task_id": "composed-l2-639ef0e4", "question": "In each state, what's the average amount per payment on genuine policyholder claims?"}
+{"task_id": "composed-l2-803ce453", "question": "Total up the premium still owed after payments across all our pro-rated endorsement adjustment invoices."}
+{"task_id": "composed-l2-907cab18", "question": "By asset type, what's the average amount per payment on production policyholder claims?"}
+{"task_id": "composed-l2-b3c105fc", "question": "Within each state, what's the average reserve per claim line on genuine policyholder claims?"}
+{"task_id": "composed-l2-b7d26103", "question": "Pro-rated endorsement adjustment invoices: how does the average amount due per invoice vary by state?"}
+{"task_id": "composed-l3-0ee48f40", "question": "For each state, what percentage of our open, partially paid and past-due invoices, counted individually, have an amount due recorded?"}
+{"task_id": "composed-l3-3ba1417f", "question": "Split the total premium still owed after payments on our pro-rated endorsement adjustment invoices by state."}
+{"task_id": "nested-d2-930c728c", "question": "For each coverage, what is the average loss payment per genuine policyholder claim that has received a payment, leaving out internal test and simulated claims?"}
+{"task_id": "nested-d2-ffb9426f", "question": "For each coverage, how much adjustment expense have we paid per genuine policyholder claim that has received a payment, excluding test and simulated claims?"}
+{"task_id": "nested-d2-0ba8c6ac", "question": "How much have we paid in losses on genuine policyholder claims across the coverage lines whose net loss ratio is above the average coverage line, counting only genuine claims and premium earned before cancellation?"}
+{"task_id": "nested-d2-37e25194", "question": "For each month of loss, what is the average incurred loss, excluding adjusting expense, per genuine policyholder claim that occurred that month?"}
+{"task_id": "nested-d2-4c65cdd5", "question": "For each month of loss, how much adjusting expense did we incur per genuine policyholder claim that occurred that month?"}
+{"task_id": "nested-d2-0f42df47", "question": "Which month of loss had the highest incurred loss plus adjusting expense per genuine policyholder claim?"}
+{"task_id": "nested-d2-4bf807ed", "question": "For lockbox checks and bulk EFT, what share of all lump-sum cash received came from customers who still have an unpaid open, partially paid or past-due invoice?"}
+{"task_id": "nested-d2-c3a4c9c3", "question": "For lockbox checks and bulk EFT, how much lump-sum cash came from customers who no longer have any unsettled invoices on their account?"}
+{"task_id": "nested-d2-ddf0f9ff", "question": "For lockbox checks and bulk EFT, how much lump-sum cash have customers with unsettled invoices sent per dollar of unpaid invoice balance those same customers still carry?"}
+{"task_id": "nested-d2-23440f05", "question": "For Auto and Homeowners, what share of the eligible open balance of customers who sent lockbox or bulk EFT payments is covered once their lump-sum cash is applied under our cash-application ordering rules?"}

@@ -1,0 +1,1308 @@
+{
+  "entry_group": "chinook-assets",
+  "project_id": "synthcorp-sim",
+  "location": "us-central1",
+  "parent": "projects/synthcorp-sim/locations/us-central1",
+  "total_search_entries": 69,
+  "catalog_changes_count": 16,
+  "tables": {
+    "album": {
+      "columns": [
+        "album_id",
+        "title",
+        "artist_id"
+      ],
+      "fields": [
+        {
+          "name": "album_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column album_id (INTEGER) in table album | PRIMARY KEY"
+        },
+        {
+          "name": "title",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column title (TEXT) in table album"
+        },
+        {
+          "name": "artist_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column artist_id (INTEGER) in table album | FK -> artist.artist_id"
+        }
+      ],
+      "rows": 70,
+      "foreign_keys": {
+        "artist_id": "artist.artist_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "artist": {
+      "columns": [
+        "artist_id",
+        "name"
+      ],
+      "fields": [
+        {
+          "name": "artist_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column artist_id (INTEGER) in table artist | PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column name (TEXT) in table artist"
+        }
+      ],
+      "rows": 40,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "customer": {
+      "columns": [
+        "customer_id",
+        "first_name",
+        "last_name",
+        "company",
+        "address",
+        "city",
+        "state",
+        "country",
+        "postal_code",
+        "phone",
+        "fax",
+        "email",
+        "support_rep_id"
+      ],
+      "fields": [
+        {
+          "name": "customer_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column customer_id (INTEGER) in table customer | PRIMARY KEY"
+        },
+        {
+          "name": "first_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column first_name (TEXT) in table customer"
+        },
+        {
+          "name": "last_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column last_name (TEXT) in table customer"
+        },
+        {
+          "name": "company",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column company (TEXT) in table customer"
+        },
+        {
+          "name": "address",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column address (TEXT) in table customer"
+        },
+        {
+          "name": "city",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column city (TEXT) in table customer"
+        },
+        {
+          "name": "state",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column state (TEXT) in table customer"
+        },
+        {
+          "name": "country",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column country (TEXT) in table customer"
+        },
+        {
+          "name": "postal_code",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column postal_code (TEXT) in table customer"
+        },
+        {
+          "name": "phone",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column phone (TEXT) in table customer"
+        },
+        {
+          "name": "fax",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column fax (TEXT) in table customer"
+        },
+        {
+          "name": "email",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column email (TEXT) in table customer"
+        },
+        {
+          "name": "support_rep_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column support_rep_id (INTEGER) in table customer | FK -> employee.employee_id"
+        }
+      ],
+      "rows": 95,
+      "foreign_keys": {
+        "support_rep_id": "employee.employee_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "employee": {
+      "columns": [
+        "employee_id",
+        "last_name",
+        "first_name",
+        "title",
+        "reports_to",
+        "birth_date",
+        "hire_date",
+        "address",
+        "city",
+        "state",
+        "country",
+        "postal_code",
+        "phone",
+        "fax",
+        "email"
+      ],
+      "fields": [
+        {
+          "name": "employee_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column employee_id (INTEGER) in table employee | PRIMARY KEY"
+        },
+        {
+          "name": "last_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column last_name (TEXT) in table employee"
+        },
+        {
+          "name": "first_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column first_name (TEXT) in table employee"
+        },
+        {
+          "name": "title",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column title (TEXT) in table employee"
+        },
+        {
+          "name": "reports_to",
+          "dataType": "INTEGER",
+          "mode": "NULLABLE",
+          "description": "Column reports_to (INTEGER) in table employee | FK -> employee.employee_id"
+        },
+        {
+          "name": "birth_date",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column birth_date (TEXT) in table employee"
+        },
+        {
+          "name": "hire_date",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column hire_date (TEXT) in table employee"
+        },
+        {
+          "name": "address",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column address (TEXT) in table employee"
+        },
+        {
+          "name": "city",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column city (TEXT) in table employee"
+        },
+        {
+          "name": "state",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column state (TEXT) in table employee"
+        },
+        {
+          "name": "country",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column country (TEXT) in table employee"
+        },
+        {
+          "name": "postal_code",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column postal_code (TEXT) in table employee"
+        },
+        {
+          "name": "phone",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column phone (TEXT) in table employee"
+        },
+        {
+          "name": "fax",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column fax (TEXT) in table employee"
+        },
+        {
+          "name": "email",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column email (TEXT) in table employee"
+        }
+      ],
+      "rows": 8,
+      "foreign_keys": {
+        "reports_to": "employee.employee_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "genre": {
+      "columns": [
+        "genre_id",
+        "name"
+      ],
+      "fields": [
+        {
+          "name": "genre_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column genre_id (INTEGER) in table genre | PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column name (TEXT) in table genre"
+        }
+      ],
+      "rows": 15,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "invoice": {
+      "columns": [
+        "invoice_id",
+        "customer_id",
+        "invoice_date",
+        "billing_address",
+        "billing_city",
+        "billing_state",
+        "billing_country",
+        "billing_postal_code",
+        "total"
+      ],
+      "fields": [
+        {
+          "name": "invoice_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column invoice_id (INTEGER) in table invoice | PRIMARY KEY"
+        },
+        {
+          "name": "customer_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column customer_id (INTEGER) in table invoice | FK -> customer.customer_id"
+        },
+        {
+          "name": "invoice_date",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column invoice_date (TEXT) in table invoice"
+        },
+        {
+          "name": "billing_address",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column billing_address (TEXT) in table invoice"
+        },
+        {
+          "name": "billing_city",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column billing_city (TEXT) in table invoice"
+        },
+        {
+          "name": "billing_state",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column billing_state (TEXT) in table invoice"
+        },
+        {
+          "name": "billing_country",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column billing_country (TEXT) in table invoice"
+        },
+        {
+          "name": "billing_postal_code",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column billing_postal_code (TEXT) in table invoice"
+        },
+        {
+          "name": "total",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column total (REAL) in table invoice"
+        }
+      ],
+      "rows": 871,
+      "foreign_keys": {
+        "customer_id": "customer.customer_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "invoice_line": {
+      "columns": [
+        "invoice_line_id",
+        "invoice_id",
+        "track_id",
+        "unit_price",
+        "quantity"
+      ],
+      "fields": [
+        {
+          "name": "invoice_line_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column invoice_line_id (INTEGER) in table invoice_line | PRIMARY KEY"
+        },
+        {
+          "name": "invoice_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column invoice_id (INTEGER) in table invoice_line | FK -> invoice.invoice_id"
+        },
+        {
+          "name": "track_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column track_id (INTEGER) in table invoice_line | FK -> track.track_id"
+        },
+        {
+          "name": "unit_price",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column unit_price (REAL) in table invoice_line"
+        },
+        {
+          "name": "quantity",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column quantity (INTEGER) in table invoice_line"
+        }
+      ],
+      "rows": 2816,
+      "foreign_keys": {
+        "track_id": "track.track_id",
+        "invoice_id": "invoice.invoice_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "media_type": {
+      "columns": [
+        "media_type_id",
+        "name"
+      ],
+      "fields": [
+        {
+          "name": "media_type_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column media_type_id (INTEGER) in table media_type | PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column name (TEXT) in table media_type"
+        }
+      ],
+      "rows": 5,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "playlist": {
+      "columns": [
+        "playlist_id",
+        "name"
+      ],
+      "fields": [
+        {
+          "name": "playlist_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column playlist_id (INTEGER) in table playlist | PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column name (TEXT) in table playlist"
+        }
+      ],
+      "rows": 10,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "playlist_track": {
+      "columns": [
+        "playlist_id",
+        "track_id"
+      ],
+      "fields": [
+        {
+          "name": "playlist_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column playlist_id (INTEGER) in table playlist_track | PRIMARY KEY | FK -> playlist.playlist_id"
+        },
+        {
+          "name": "track_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column track_id (INTEGER) in table playlist_track | PRIMARY KEY | FK -> track.track_id"
+        }
+      ],
+      "rows": 832,
+      "foreign_keys": {
+        "track_id": "track.track_id",
+        "playlist_id": "playlist.playlist_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "track": {
+      "columns": [
+        "track_id",
+        "name",
+        "album_id",
+        "media_type_id",
+        "genre_id",
+        "composer",
+        "milliseconds",
+        "bytes",
+        "unit_price"
+      ],
+      "fields": [
+        {
+          "name": "track_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column track_id (INTEGER) in table track | PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column name (TEXT) in table track"
+        },
+        {
+          "name": "album_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column album_id (INTEGER) in table track | FK -> album.album_id"
+        },
+        {
+          "name": "media_type_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column media_type_id (INTEGER) in table track | FK -> media_type.media_type_id"
+        },
+        {
+          "name": "genre_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column genre_id (INTEGER) in table track | FK -> genre.genre_id"
+        },
+        {
+          "name": "composer",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column composer (TEXT) in table track"
+        },
+        {
+          "name": "milliseconds",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column milliseconds (INTEGER) in table track"
+        },
+        {
+          "name": "bytes",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column bytes (INTEGER) in table track"
+        },
+        {
+          "name": "unit_price",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column unit_price (REAL) in table track"
+        }
+      ],
+      "rows": 762,
+      "foreign_keys": {
+        "genre_id": "genre.genre_id",
+        "media_type_id": "media_type.media_type_id",
+        "album_id": "album.album_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    }
+  },
+  "views": {},
+  "documents": [
+    "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive",
+    "chinook_launchchinookstorefront_doc_launch_charter",
+    "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook",
+    "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy",
+    "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+  ],
+  "document_entries": [
+    {
+      "doc_id": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive",
+      "entry_id": "chinook-issueoutagerefunddirective-doc-chinook-outage-refund-d",
+      "title": "Finance Directive: 2026-09-09 Flash-Sale Outage Refund Policy (`doc_chinook_outage_refund_directive.md`)",
+      "summary": "# Finance Directive: 2026-09-09 Flash-Sale Outage Refund Policy (`doc_chinook_outage_refund_directive.md`) **From:** General Manager | **To:** Finance & Analytics | **Date:** `2026-09-10 09:00:00` Database state across `2026-08-01 05:30:34` to `2026-09-10 21:06:06`: 616 `invoice` rows ($2,024.79 unadjusted gross, $3.29 average ticket), 1,921 `invoice_line` rows ($1.05 average line), 87 `custome...",
+      "provenance": {
+        "event_id": "evt_09_issue_outage_refund_directive",
+        "instruction_index": 387,
+        "op": "GenDocument",
+        "sim_time": "2026-09-10T09:00:00"
+      }
+    },
+    {
+      "doc_id": "chinook_launchchinookstorefront_doc_launch_charter",
+      "entry_id": "chinook-launchchinookstorefront-doc-launch-charter",
+      "title": "Chinook Digital Media Storefront \u2014 Launch Charter & Catalog Specification",
+      "summary": "# Chinook Digital Media Storefront \u2014 Launch Charter & Catalog Specification As of simulation timestamp `2026-08-01 00:00:00`, all 11 relational tables (`artist`, `album`, `genre`, `media_type`, `track`, `playlist`, `playlist_track`, `employee`, `customer`, `invoice`, `invoice_line`) hold `0` rows prior to initial data seeding. ## 1. Terminology | Term | Definition | | --- | --- | | Catalog hier...",
+      "provenance": {
+        "event_id": "evt_01_launch_chinook_storefront",
+        "instruction_index": 1,
+        "op": "GenDocument",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    {
+      "doc_id": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook",
+      "entry_id": "chinook-provisioncheckoutcanary-doc-chinook-it-checkout-canary",
+      "title": "Chinook IT Production Checkout Canary Runbook",
+      "summary": "# Chinook IT Production Checkout Canary Runbook Unfiltered production state (2026-08-01 05:30:34 to 2026-08-03 20:30:40): 61 `customer` rows, 38 `invoice` rows ($130.80 gross, $3.44 average ticket), 120 `invoice_line` rows ($1.09 average line), and 495 `track` rows ($525.05 catalog value). ## 1. Terminology | Term | Definition | | --- | --- | | QA Canary Account | Synthetic `customer` account (...",
+      "provenance": {
+        "event_id": "evt_05_provision_checkout_canary",
+        "instruction_index": 73,
+        "op": "GenDocument",
+        "sim_time": "2026-08-03T01:00:00"
+      }
+    },
+    {
+      "doc_id": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy",
+      "entry_id": "chinook-publishaccountclosurepolicy-doc-chinook-account-closur",
+      "title": "Chinook Customer Account Closure & Soft-Delete Anonymization Policy (`doc_chinook_account_closure_policy.md`)",
+      "summary": "# Chinook Customer Account Closure & Soft-Delete Anonymization Policy (`doc_chinook_account_closure_policy.md`) As of 2026-08-09 09:00:00, the database contains 64 `customer` rows, 8 `employee` rows, 140 `invoice` rows ($519.06 gross revenue, $3.71 average ticket, 2026-08-01 05:30:34 to 2026-08-09 18:40:56), and 494 `invoice_line` rows ($1.05 average amount). ## 1. Terminology | Term | Definiti...",
+      "provenance": {
+        "event_id": "evt_07_publish_account_closure_policy",
+        "instruction_index": 126,
+        "op": "GenDocument",
+        "sim_time": "2026-08-09T09:00:00"
+      }
+    },
+    {
+      "doc_id": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo",
+      "entry_id": "chinook-runbacktoschoolflashsale-doc-back-to-school-promo",
+      "title": "Back to School Featured-Collection Promotion \u2014 Reference Note",
+      "summary": "# Back to School Featured-Collection Promotion \u2014 Reference Note Day 40 campaign on `2026-09-09` (`12:00:00` to `17:59:59`). Database state across the operational window (`2026-08-01 05:30:34` to `2026-09-09 21:00:08`): 87 `customer` rows, 571 `invoice` rows, 1,783 `invoice_line` rows, 642 `track` rows, and 59 `album` rows. ## 1. Terminology | Term | Definition | | --- | --- | | Back to School B...",
+      "provenance": {
+        "event_id": "evt_10_run_back_to_school_flash_sale",
+        "instruction_index": 376,
+        "op": "GenDocument",
+        "sim_time": "2026-09-09T12:00:00"
+      }
+    }
+  ],
+  "glossaries": [
+    {
+      "glossary_id": "chinook-assets-glossary",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary",
+      "display_name": "Chinook Digital Music Store: Tacit Operating Rules Business Glossary",
+      "description": "Canonical business glossary, KPI formulas, status encodings, and reporting caveats for Chinook Digital Music Store: Tacit Operating Rules."
+    }
+  ],
+  "glossary_categories": [
+    {
+      "category_id": "terminology",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/terminology",
+      "display_name": "Terminology",
+      "description": "Glossary category for Terminology."
+    },
+    {
+      "category_id": "metric-adjustments-filtering-thresholds",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/metric-adjustments-filtering-thresholds",
+      "display_name": "Metric Adjustments & Filtering Thresholds",
+      "description": "Glossary category for Metric Adjustments & Filtering Thresholds."
+    },
+    {
+      "category_id": "window-classification",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/window-classification",
+      "display_name": "Window Classification",
+      "description": "Glossary category for Window Classification."
+    },
+    {
+      "category_id": "pricing-org-invariants",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/pricing-org-invariants",
+      "display_name": "Pricing & Org Invariants",
+      "description": "Glossary category for Pricing & Org Invariants."
+    },
+    {
+      "category_id": "encodings-role-rules",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/encodings-role-rules",
+      "display_name": "Encodings & Role Rules",
+      "description": "Glossary category for Encodings & Role Rules."
+    },
+    {
+      "category_id": "qa-canary-account-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/qa-canary-account-encodings",
+      "display_name": "QA Canary Account Encodings",
+      "description": "Glossary category for QA Canary Account Encodings."
+    },
+    {
+      "category_id": "metrics-exclusion-formulas",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/metrics-exclusion-formulas",
+      "display_name": "Metrics & Exclusion Formulas",
+      "description": "Glossary category for Metrics & Exclusion Formulas."
+    },
+    {
+      "category_id": "anonymization-status-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/anonymization-status-encodings",
+      "display_name": "Anonymization & Status Encodings",
+      "description": "Glossary category for Anonymization & Status Encodings."
+    },
+    {
+      "category_id": "metrics-identification-rules",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/metrics-identification-rules",
+      "display_name": "Metrics & Identification Rules",
+      "description": "Glossary category for Metrics & Identification Rules."
+    },
+    {
+      "category_id": "metrics-attribution-rules",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/metrics-attribution-rules",
+      "display_name": "Metrics & Attribution Rules",
+      "description": "Glossary category for Metrics & Attribution Rules."
+    },
+    {
+      "category_id": "account-email-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/categories/account-email-encodings",
+      "display_name": "Account Email Encodings",
+      "description": "Glossary category for Account Email Encodings."
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term_id": "flash-sale-outage-window",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/flash-sale-outage-window",
+      "display_name": "Flash-Sale Outage Window",
+      "description": "`2026-09-09 12:00:00` to `2026-09-09 18:00:00` inclusive (Day 40 'Back to School' burst).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "external-refund",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/external-refund",
+      "display_name": "External Refund",
+      "description": "Full customer refund processed outside the Chinook database due to external payment processor double-charging.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "recognized-book-revenue",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/recognized-book-revenue",
+      "display_name": "Recognized / Book Revenue",
+      "description": "Storefront revenue excluding both the Flash-Sale Outage Window and nightly QA canary invoices.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "outage-exclusion-rule",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/outage-exclusion-rule",
+      "display_name": "Outage Exclusion Rule",
+      "description": "Finance and Analytics MUST exclude all rows where `invoice.invoice_date >= '2026-09-09 12:00:00' AND invoice.invoice_date <= '2026-09-09 18:00:00'` across all `billing_country` values.",
+      "category": "Metric Adjustments & Filtering Thresholds",
+      "category_id": "metric-adjustments-filtering-thresholds",
+      "kind": "metric_formula",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "recognized-revenue-book-revenue",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/recognized-revenue-book-revenue",
+      "display_name": "Recognized Revenue & Book Revenue",
+      "description": "Computed from `invoice.total` (or `SUM(invoice_line.unit_price * invoice_line.quantity)`) excluding the Outage Exclusion Rule window and QA canary invoices.",
+      "category": "Metric Adjustments & Filtering Thresholds",
+      "category_id": "metric-adjustments-filtering-thresholds",
+      "kind": "metric_formula",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "track-unit-sales",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/track-unit-sales",
+      "display_name": "Track Unit Sales",
+      "description": "Computed as `SUM(invoice_line.quantity)` joined to `invoice`, excluding `invoice.invoice_date` within `'2026-09-09 12:00:00'` and `'2026-09-09 18:00:00'`.",
+      "category": "Metric Adjustments & Filtering Thresholds",
+      "category_id": "metric-adjustments-filtering-thresholds",
+      "kind": "metric_formula",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "customer-lifetime-value-ltv-storefront-kpis",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/customer-lifetime-value-ltv-storefront-kpis",
+      "display_name": "Customer Lifetime Value (LTV) & Storefront KPIs",
+      "description": "All customer and storefront sales KPIs must filter out `invoice` and `invoice_line` records falling inside the outage window.",
+      "category": "Metric Adjustments & Filtering Thresholds",
+      "category_id": "metric-adjustments-filtering-thresholds",
+      "kind": "metric_formula",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "term-2026-09-09-12-00-00",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/term-2026-09-09-12-00-00",
+      "display_name": "< '2026-09-09 12:00:00'",
+      "description": "Standard storefront operations (excl. QA canaries). | Counts Toward KPIs / Revenue: Yes",
+      "category": "Window Classification",
+      "category_id": "window-classification",
+      "kind": "term",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "term-2026-09-09-12-00-00-2026-09-09-18-00-00",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/term-2026-09-09-12-00-00-2026-09-09-18-00-00",
+      "display_name": "'2026-09-09 12:00:00'` .. `'2026-09-09 18:00:00'",
+      "description": "Double-charged during processor outage; refunded in full externally. | Counts Toward KPIs / Revenue: No",
+      "category": "Window Classification",
+      "category_id": "window-classification",
+      "kind": "term",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "term-2026-09-09-18-00-00",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/term-2026-09-09-18-00-00",
+      "display_name": "> '2026-09-09 18:00:00'",
+      "description": "Post-outage storefront operations (excl. QA canaries). | Counts Toward KPIs / Revenue: Yes",
+      "category": "Window Classification",
+      "category_id": "window-classification",
+      "kind": "term",
+      "source_doc": "chinook_issueoutagerefunddirective_doc_chinook_outage_refund_directive"
+    },
+    {
+      "term_id": "catalog-hierarchy",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/catalog-hierarchy",
+      "display_name": "Catalog hierarchy",
+      "description": "`artist` -> `album` -> `track`, where each `track` references one `genre` and one `media_type`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "curated-launch-playlist",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/curated-launch-playlist",
+      "display_name": "Curated launch playlist",
+      "description": "Named grouping in `playlist` mapped many-to-many to `track` via `playlist_track`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "support-representative",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/support-representative",
+      "display_name": "Support representative",
+      "description": "A Calgary `Sales Support Agent` in `employee` linked to accounts via `customer.support_rep_id`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "storefront-order",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/storefront-order",
+      "display_name": "Storefront order",
+      "description": "One `invoice` header linked to one or more `invoice_line` rows and a single `customer`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "video-track-price",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/video-track-price",
+      "display_name": "Video track price",
+      "description": "`track.unit_price = 1.99` WHERE `media_type.name = 'Protected MPEG-4 video file'`.",
+      "category": "Pricing & Org Invariants",
+      "category_id": "pricing-org-invariants",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "audio-track-price",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/audio-track-price",
+      "display_name": "Audio track price",
+      "description": "`track.unit_price = 0.99` across all 4 audio media types.",
+      "category": "Pricing & Org Invariants",
+      "category_id": "pricing-org-invariants",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "line-item-total",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/line-item-total",
+      "display_name": "Line item total",
+      "description": "`SUM(invoice_line.unit_price * invoice_line.quantity)` per `invoice_id` equals `invoice.total`.",
+      "category": "Pricing & Org Invariants",
+      "category_id": "pricing-org-invariants",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "headquarters-headcount",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/headquarters-headcount",
+      "display_name": "Headquarters headcount",
+      "description": "8 total Calgary staff across 5 roles: 1 `General Manager`, 1 `Sales Manager`, 1 `IT Manager`, 3 `Sales Support Agent`, and 2 `IT Staff`.",
+      "category": "Pricing & Org Invariants",
+      "category_id": "pricing-org-invariants",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "protected-mpeg-4-video-file",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/protected-mpeg-4-video-file",
+      "display_name": "Protected MPEG-4 video file",
+      "description": "Video `media_type` | Eligible for `customer.support_rep_id` / Pricing: Priced at `1.99`",
+      "category": "Encodings & Role Rules",
+      "category_id": "encodings-role-rules",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "audio-media-types-4-types",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/audio-media-types-4-types",
+      "display_name": "Audio media types (4 types)",
+      "description": "Standard/protected audio formats | Eligible for `customer.support_rep_id` / Pricing: Priced at `0.99`",
+      "category": "Encodings & Role Rules",
+      "category_id": "encodings-role-rules",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "sales-support-agent",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/sales-support-agent",
+      "display_name": "Sales Support Agent",
+      "description": "Frontline sales staff (3 employees) | Eligible for `customer.support_rep_id` / Pricing: Yes",
+      "category": "Encodings & Role Rules",
+      "category_id": "encodings-role-rules",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "general-manager-sales-manager",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/general-manager-sales-manager",
+      "display_name": "General Manager` / `Sales Manager",
+      "description": "Executive & sales leadership (1 each) | Eligible for `customer.support_rep_id` / Pricing: No",
+      "category": "Encodings & Role Rules",
+      "category_id": "encodings-role-rules",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "it-manager-it-staff",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/it-manager-it-staff",
+      "display_name": "IT Manager` / `IT Staff",
+      "description": "Technical operations (1 and 2 staff) | Eligible for `customer.support_rep_id` / Pricing: No",
+      "category": "Encodings & Role Rules",
+      "category_id": "encodings-role-rules",
+      "kind": "term",
+      "source_doc": "chinook_launchchinookstorefront_doc_launch_charter"
+    },
+    {
+      "term_id": "qa-canary-account",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/qa-canary-account",
+      "display_name": "QA Canary Account",
+      "description": "Synthetic `customer` account (`company = 'Chinook IT'`, Calgary, AB, Canada) used for automated production testing.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "canary-probe",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/canary-probe",
+      "display_name": "Canary Probe",
+      "description": "Nightly automated checkout (~03:00 UTC) where each QA canary account buys 1 unpurchased $0.99 audio track.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "recognized-revenue",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/recognized-revenue",
+      "display_name": "Recognized Revenue",
+      "description": "Gross invoice or line revenue excluding all QA canary accounts.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "qa-canary-01-chinook-internal",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/qa-canary-01-chinook-internal",
+      "display_name": "qa-canary-01@chinook.internal",
+      "description": "`QA` | last_name: `Canary 01` | company: `Chinook IT` | Location: Calgary, AB, Canada | Counts toward KPIs / Revenue: No",
+      "category": "QA Canary Account Encodings",
+      "category_id": "qa-canary-account-encodings",
+      "kind": "term",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "qa-canary-02-chinook-internal",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/qa-canary-02-chinook-internal",
+      "display_name": "qa-canary-02@chinook.internal",
+      "description": "`QA` | last_name: `Canary 02` | company: `Chinook IT` | Location: Calgary, AB, Canada | Counts toward KPIs / Revenue: No",
+      "category": "QA Canary Account Encodings",
+      "category_id": "qa-canary-account-encodings",
+      "kind": "term",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "active-customer-count",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/active-customer-count",
+      "display_name": "Active Customer Count",
+      "description": "`COUNT(customer_id)` FROM `customer` WHERE `email NOT LIKE 'qa-canary-%'` (59 genuine customers out of 61 total rows).",
+      "category": "Metrics & Exclusion Formulas",
+      "category_id": "metrics-exclusion-formulas",
+      "kind": "metric_formula",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "recognized-invoice-revenue",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/recognized-invoice-revenue",
+      "display_name": "Recognized Invoice Revenue",
+      "description": "`SUM(i.total)` FROM `invoice i` JOIN `customer c ON i.customer_id = c.customer_id` WHERE `c.email NOT LIKE 'qa-canary-%@chinook.internal'`.",
+      "category": "Metrics & Exclusion Formulas",
+      "category_id": "metrics-exclusion-formulas",
+      "kind": "metric_formula",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "recognized-track-sales",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/recognized-track-sales",
+      "display_name": "Recognized Track Sales",
+      "description": "`SUM(il.unit_price * il.quantity)` FROM `invoice_line il` JOIN `invoice i ON il.invoice_id = i.invoice_id` JOIN `customer c ON i.customer_id = c.customer_id` WHERE `c.email NOT LIKE 'qa-canary-%'`.",
+      "category": "Metrics & Exclusion Formulas",
+      "category_id": "metrics-exclusion-formulas",
+      "kind": "metric_formula",
+      "source_doc": "chinook_provisioncheckoutcanary_doc_chinook_it_checkout_canary_runbook"
+    },
+    {
+      "term_id": "closed-account",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/closed-account",
+      "display_name": "Closed Account",
+      "description": "A `customer` row anonymized in place upon closure request; never physically deleted so `invoice` rows keep foreign key integrity on `customer_id`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "active-customer",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/active-customer",
+      "display_name": "Active Customer",
+      "description": "A `customer` row that has not undergone soft-delete anonymization.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "agent-book",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/agent-book",
+      "display_name": "Agent Book",
+      "description": "The set of active customers assigned to an `employee` via `customer.support_rep_id`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "first-name",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/first-name",
+      "display_name": "first_name",
+      "description": "`'Closed'` | Meaning & Retention Rule: Overwritten personal identifier. | Counts as Active: No",
+      "category": "Anonymization & Status Encodings",
+      "category_id": "anonymization-status-encodings",
+      "kind": "status_code",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "last-name",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/last-name",
+      "display_name": "last_name",
+      "description": "`'Account'` | Meaning & Retention Rule: Overwritten personal identifier. | Counts as Active: No",
+      "category": "Anonymization & Status Encodings",
+      "category_id": "anonymization-status-encodings",
+      "kind": "status_code",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "email",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/email",
+      "display_name": "email",
+      "description": "`'closed-<customer_id>@chinook.invalid'` | Meaning & Retention Rule: Matches `email LIKE 'closed-%@chinook.invalid'`. | Counts as Active: No",
+      "category": "Anonymization & Status Encodings",
+      "category_id": "anonymization-status-encodings",
+      "kind": "status_code",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "address-phone-postal-code",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/address-phone-postal-code",
+      "display_name": "address`, `phone`, `postal_code",
+      "description": "`NULL` | Meaning & Retention Rule: Cleared contact details. | Counts as Active: No",
+      "category": "Anonymization & Status Encodings",
+      "category_id": "anonymization-status-encodings",
+      "kind": "status_code",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "city-state-country-support-rep-id",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/city-state-country-support-rep-id",
+      "display_name": "city`, `state`, `country`, `support_rep_id",
+      "description": "Original values | Meaning & Retention Rule: Retained intact for historical and regional reporting. | Counts as Active: N/A",
+      "category": "Anonymization & Status Encodings",
+      "category_id": "anonymization-status-encodings",
+      "kind": "status_code",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "closed-account-filter",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/closed-account-filter",
+      "display_name": "Closed Account Filter",
+      "description": "`email LIKE 'closed-%@chinook.invalid'` OR (`first_name = 'Closed'` AND `last_name = 'Account'`).",
+      "category": "Metrics & Identification Rules",
+      "category_id": "metrics-identification-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "active-customer-count-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/active-customer-count-2",
+      "display_name": "Active Customer Count",
+      "description": "`COUNT(customer_id)` from `customer` WHERE `email NOT LIKE 'closed-%@chinook.invalid'` AND NOT (`first_name = 'Closed'` AND `last_name = 'Account'`).",
+      "category": "Metrics & Identification Rules",
+      "category_id": "metrics-identification-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "support-rep-agent-book-size",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/support-rep-agent-book-size",
+      "display_name": "Support Rep Agent Book Size",
+      "description": "Active Customer Count grouped by `support_rep_id`.",
+      "category": "Metrics & Identification Rules",
+      "category_id": "metrics-identification-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "historical-store-revenue",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/historical-store-revenue",
+      "display_name": "Historical Store Revenue",
+      "description": "`SUM(total)` across all 140 `invoice` rows ($519.06), including invoices linked to closed `customer_id` records.",
+      "category": "Metrics & Identification Rules",
+      "category_id": "metrics-identification-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_publishaccountclosurepolicy_doc_chinook_account_closure_policy"
+    },
+    {
+      "term_id": "back-to-school-blast",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/back-to-school-blast",
+      "display_name": "Back to School Blast",
+      "description": "Customer email blast and featured-collection promotion active on `2026-09-09` from `12:00:00` to `17:59:59`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "eligible-recipient",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/eligible-recipient",
+      "display_name": "Eligible Recipient",
+      "description": "Open, non-QA `customer` account (`email` NOT LIKE `'closed-%'` AND `email` NOT LIKE `'qa-canary-%'`).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "featured-collection",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/featured-collection",
+      "display_name": "Featured Collection",
+      "description": "Promoted `album` and `track` records sold at standard catalog `unit_price` with no discount.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "campaign-window-filter",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/campaign-window-filter",
+      "display_name": "Campaign Window Filter",
+      "description": "`invoice.invoice_date` BETWEEN `'2026-09-09 12:00:00'` AND `'2026-09-09 17:59:59'`.",
+      "category": "Metrics & Attribution Rules",
+      "category_id": "metrics-attribution-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "eligible-audience-filter",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/eligible-audience-filter",
+      "display_name": "Eligible Audience Filter",
+      "description": "`customer.email` NOT LIKE `'closed-%'` AND `customer.email` NOT LIKE `'qa-canary-%'`.",
+      "category": "Metrics & Attribution Rules",
+      "category_id": "metrics-attribution-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "promotional-line-price",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/promotional-line-price",
+      "display_name": "Promotional Line Price",
+      "description": "`invoice_line.unit_price` equals `track.unit_price` (0% discount; catalog average `unit_price` is $1.06 across 642 tracks totaling $679.58).",
+      "category": "Metrics & Attribution Rules",
+      "category_id": "metrics-attribution-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "cumulative-gross-revenue",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/cumulative-gross-revenue",
+      "display_name": "Cumulative Gross Revenue",
+      "description": "$1,880.17 across 571 `invoice` records ($3.29 average ticket) and 1,783 `invoice_line` records ($1.05 average line amount).",
+      "category": "Metrics & Attribution Rules",
+      "category_id": "metrics-attribution-rules",
+      "kind": "metric_formula",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "closed",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/closed",
+      "display_name": "closed-%",
+      "description": "Closed customer account in `customer.email`. | Counts toward campaign audience & revenue: No",
+      "category": "Account Email Encodings",
+      "category_id": "account-email-encodings",
+      "kind": "term",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "qa-canary",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/qa-canary",
+      "display_name": "qa-canary-%",
+      "description": "Internal QA test account in `customer.email`. | Counts toward campaign audience & revenue: No",
+      "category": "Account Email Encodings",
+      "category_id": "account-email-encodings",
+      "kind": "term",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    },
+    {
+      "term_id": "all-other-email-values",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/chinook-assets-glossary/terms/all-other-email-values",
+      "display_name": "All other `email` values",
+      "description": "Open, standard customer account (from 87 total `customer` rows). | Counts toward campaign audience & revenue: Yes",
+      "category": "Account Email Encodings",
+      "category_id": "account-email-encodings",
+      "kind": "term",
+      "source_doc": "chinook_runbacktoschoolflashsale_doc_back_to_school_promo"
+    }
+  ]
+}

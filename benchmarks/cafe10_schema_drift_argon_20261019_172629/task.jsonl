@@ -1,0 +1,38 @@
+{"task_id": "clean-baseline-loyalty_members", "question": "Break our loyalty members down by tier, showing how many fall into each."}
+{"task_id": "clean-baseline-shift_assignments", "question": "Break our shift assignments down by shift start, showing how many fall into each and their total scheduled hours."}
+{"task_id": "clean-baseline-employees", "question": "Break our employees down by job role, showing how many fall into each."}
+{"task_id": "clean-baseline-suppliers", "question": "Break our suppliers down by category, showing how many fall into each."}
+{"task_id": "clean-baseline-registers", "question": "Break our registers down by register, showing how many fall into each."}
+{"task_id": "hint-001", "question": "What is each staff member's gross pay for the 1–14 August pay period, ranked highest to lowest? Include everyone on payroll, with the store manager credited at their standard salaried hours rather than counter shifts."}
+{"task_id": "hint-047", "question": "For each business day, how much money did each register actually take in from guests who paid, tax included, leaving out orders that were cancelled at the counter before payment?"}
+{"task_id": "hint-120", "question": "For each of our three suppliers, how many kilos of green coffee did they supply for the Day 3 house espresso roast, and how much roasted coffee did their share yield?"}
+{"task_id": "hint-121", "question": "For each of our three suppliers, how many kilos of green coffee did they put into the Day 3 house espresso roast, how many roasted kilos came out of it, and what cupping score did their coffee earn?"}
+{"task_id": "hint-184", "question": "For each person on the clock while the espresso machine was down on Day 5, how many of their paid hours fell inside the actual outage, and what did those hours cost us in wages?"}
+{"task_id": "hint-257", "question": "For the week before the milk customization launch and the first week after it, what was each register's expected cash, counted cash and over/short?"}
+{"task_id": "hint-277", "question": "For each day since the milk options launched, how much extra money did the oat and soy surcharge bring in on settled guest sales, shown separately for oat and soy and measured before any loyalty discount?"}
+{"task_id": "hint-380", "question": "Who was working the counter on the day of the county health inspection, on which shift and register, and which of them were stationed at the register whose dairy cooler was written up?"}
+{"task_id": "hint-381", "question": "On the day the county health inspectors visited, how many settled guest receipts did each register ring up, and how much did each register take in?"}
+{"task_id": "hint-556", "question": "For the August 1–14 pay period, what does each person on staff take home after withholding? Show their hours, gross pay, deductions and net pay, ranked from highest net pay down."}
+{"task_id": "llmprobe-002", "question": "During the espresso machine outage on August 5, how many paid-up sales did each register ring through, and how much money did they bring in?"}
+{"task_id": "llmprobe-003", "question": "For each person working the August 5 opening shift, what did their time on the clock cost us while the espresso machine was down?"}
+{"task_id": "llmprobe-012", "question": "What was our recognized revenue from settled sales on each business day of the first two weeks?"}
+{"task_id": "llmprobe-018", "question": "For each of our three vendors, how many kilograms of finished roasted coffee from the Day 3 house espresso roast actually came from what they supplied us?"}
+{"task_id": "llmprobe-020", "question": "How does settled sales revenue split across menu lines for the full two-week stretch from August 1 through August 14, ranked from highest to lowest?"}
+{"task_id": "llmprobe-023", "question": "For each business day from August 1 to August 14, how many paid customer sales did we ring up, and what was the revenue per paid sale?"}
+{"task_id": "llmprobe-024", "question": "For the Day 3 house espresso roast, which supplier did the green coffee come from, and how many kilograms went into the roaster and came out roasted for that supplier?"}
+{"task_id": "llmprobe-028", "question": "Who was actually working the Day 5 (2026-08-05) opening shift when the espresso machine went down, and for each person what were their role, register, hourly rate and labor cost for that shift?"}
+{"task_id": "composed-l1-4b8a604c", "question": "How many shifts do we have on record as on duty during the Day 5 espresso machine outage?"}
+{"task_id": "composed-l1-530fb8b2", "question": "Across all our settled guest sale lines, what's the total dial-in wastage allowance?"}
+{"task_id": "composed-l2-0c0edbf0", "question": "Split by loyalty member tier, what's the average amount on a settled cash sale receipt?"}
+{"task_id": "composed-l2-37303673", "question": "Total up the net pour margin across all our settled guest sale lines."}
+{"task_id": "composed-l2-5c2da6d3", "question": "Since the milk customization launch, how much oat and soy surcharge revenue have our milk-customized drinks brought in altogether?"}
+{"task_id": "composed-l2-805bbbaf", "question": "Show me total oat and soy surcharge revenue on our receipt lines by location."}
+{"task_id": "composed-l2-cf233da9", "question": "Excluding the oat/soy milk surcharge, what do drink prices add up to across all our settled guest sale lines?"}
+{"task_id": "composed-l3-8566c712", "question": "For each loyalty member tier, what's the total net pour margin on our settled guest sale lines?"}
+{"task_id": "composed-l3-a387ddf1", "question": "Show me total oat and soy surcharge revenue from our settled guest sale lines by menu line."}
+{"task_id": "composed-l3-e7c65b86", "question": "By location, what's the total drink price, excluding the oat/soy milk surcharge, across our settled guest sale lines?"}
+{"task_id": "nested-d2-ca24ec64", "question": "On each business day over the two weeks, how large was the milk frothing allowance compared with that day's settled guest subtotal after loyalty discounts and before tax?"}
+{"task_id": "nested-d2-d3ebd270", "question": "On each business day from August 1 to August 14, how large was our net pour margin, rebuilt from the tickets on the operations glossary basis, compared with that day's settled guest subtotal after loyalty discounts and before tax?"}
+{"task_id": "nested-d2-f03105e6", "question": "Which drink had the highest share of cups sold with oat or soy since the milk options went live on August 8?"}
+{"task_id": "nested-d2-c74ad4ac", "question": "Which beverage menu line had the lowest oat and soy uptake, measured as a share of beverage cups sold to paying guests while the oat and soy options were on offer?"}
+{"task_id": "nested-d2-0f6a8e95", "question": "For each beverage menu line, what fraction of paid guest revenue after loyalty discounts is left over the two weeks once the milk frothing allowance is taken off?"}

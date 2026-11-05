@@ -1,0 +1,26 @@
+{"task_id": "clean-baseline-district", "question": "Break our districts down by region, showing how many fall into each."}
+{"task_id": "clean-baseline-district_risk_monthly", "question": "Break our district risk monthlies down by loans in arrears, showing how many fall into each and their total outstanding principal czk."}
+{"task_id": "clean-baseline-permanent_order", "question": "Break our permanent orders down by k symbol, showing how many fall into each and their total amount."}
+{"task_id": "hint-001", "question": "For each district, what share of our clients are currently out of work (jobless, not retired), ranked from highest to lowest?"}
+{"task_id": "hint-139", "question": "For each district, how many of our loans are currently bad (defaulted outright or running but behind on payments), and how much was originally lent on those loans? Rank districts worst first."}
+{"task_id": "hint-140", "question": "Rank our districts by Net Deposit Inflow, as defined in the governance codebook, across the full transaction history we hold, from highest to lowest."}
+{"task_id": "hint-141", "question": "For accounts on a fixed statement schedule (monthly or weekly statements), how much statement-fee income should we expect each month in each district, ranked from highest to lowest?"}
+{"task_id": "hint-292", "question": "How much has actually been paid out of customer accounts for household utility bills in each district across all the transactions on record, ranked from highest to lowest?"}
+{"task_id": "hint-554", "question": "Show our net deposit inflow for each calendar month of 2026, by transaction date: genuine customer money coming into accounts minus money customers took out."}
+{"task_id": "hint-1060", "question": "For each loan currently in arrears, how much has the borrower actually repaid in instalments since the loan was taken out, and when did their last instalment go through?"}
+{"task_id": "hint-1465", "question": "How much have we collected in account statement fees under each statement plan (monthly, weekly and per-transaction), along with how many accounts were charged and how many fee postings were made?"}
+{"task_id": "hint-2348", "question": "Show our month-by-month customer withdrawal activity for 2026: how many withdrawals and how much money went out each month. Leave out statement fee charges, and leave out the one-off relocation drawdowns that affected Ostrava-mesto households made on the 14 September 2026 steelworks closure day, so the trend reflects ordinary withdrawal behaviour."}
+{"task_id": "llmprobe-001", "question": "As of the latest month-end (November 2026), how much loan principal is still outstanding in each region, and how many loans are still running there, ranked from the largest exposure down?"}
+{"task_id": "llmprobe-005", "question": "What is the seasoned bad loan ratio for each district as of the 28 November 2026 executive report, highest first?"}
+{"task_id": "llmprobe-007", "question": "Rank our districts by how many of their clients are unemployed, meaning people who have lost their jobs rather than retirees."}
+{"task_id": "llmprobe-011", "question": "What was our net deposit inflow, as the codebook defines it, in each calendar month of recorded activity?"}
+{"task_id": "llmprobe-017", "question": "For the November 2026 month-end close, rank each district by how many of its running loans are in arrears, and show the outstanding principal it carries."}
+{"task_id": "llmprobe-021", "question": "What was our net deposit inflow in each month of 2026, as the executive credit risk report defines it?"}
+{"task_id": "composed-l0-2c74417d", "question": "How does the average amount of an interest credit paid to customers differ depending on the account's statement frequency?"}
+{"task_id": "composed-l0-5c2514f9", "question": "For loans that are in arrears, what is the average loan duration?"}
+{"task_id": "composed-l1-33672038", "question": "What's the average payment amount on loans that are in arrears?"}
+{"task_id": "composed-l2-1416e83e", "question": "Show me the average household utility payment amount for each account statement frequency."}
+{"task_id": "composed-l2-5d6f78c0", "question": "For loans in arrears, what's the average payment amount in each district?"}
+{"task_id": "nested-d2-d551c3c4", "question": "In each district, what share of the running loans, counting both those repaid on schedule and those behind on payments, is currently behind on installments?"}
+{"task_id": "nested-d3-b845457f", "question": "Which district had the highest 2026 card spending per client who is a named holder of at least one account held there?"}
+{"task_id": "nested-d3-250da6bb", "question": "Which district had the lowest 2026 card spending per client who is a named holder of at least one account held there?"}

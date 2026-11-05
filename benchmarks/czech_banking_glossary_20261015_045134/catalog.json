@@ -1,0 +1,2950 @@
+{
+  "entry_group": "financial-assets",
+  "project_id": "synthcorp-sim",
+  "location": "us-central1",
+  "parent": "projects/synthcorp-sim/locations/us-central1",
+  "catalog_changes_count": 41,
+  "tables": {
+    "account": {
+      "columns": [
+        "account_id",
+        "district_id",
+        "frequency",
+        "date_opened",
+        "balance"
+      ],
+      "fields": [
+        {
+          "name": "account_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column account_id (INTEGER) in table account | PRIMARY KEY"
+        },
+        {
+          "name": "district_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column district_id (INTEGER) in table account | FK -> district.district_id"
+        },
+        {
+          "name": "frequency",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column frequency (TEXT) in table account"
+        },
+        {
+          "name": "date_opened",
+          "dataType": "DATE",
+          "mode": "REQUIRED",
+          "description": "Column date_opened (DATE) in table account"
+        },
+        {
+          "name": "balance",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column balance (REAL) in table account"
+        }
+      ],
+      "rows": 180,
+      "foreign_keys": {
+        "district_id": "district.district_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "card": {
+      "columns": [
+        "card_id",
+        "disp_id",
+        "type",
+        "issued"
+      ],
+      "fields": [
+        {
+          "name": "card_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column card_id (INTEGER) in table card | PRIMARY KEY"
+        },
+        {
+          "name": "disp_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column disp_id (INTEGER) in table card | FK -> disp.disp_id"
+        },
+        {
+          "name": "type",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column type (TEXT) in table card"
+        },
+        {
+          "name": "issued",
+          "dataType": "DATE",
+          "mode": "REQUIRED",
+          "description": "Column issued (DATE) in table card"
+        }
+      ],
+      "rows": 86,
+      "foreign_keys": {
+        "disp_id": "disp.disp_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "client": {
+      "columns": [
+        "client_id",
+        "birth_date",
+        "gender",
+        "district_id",
+        "employment_code"
+      ],
+      "fields": [
+        {
+          "name": "client_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column client_id (INTEGER) in table client | PRIMARY KEY"
+        },
+        {
+          "name": "birth_date",
+          "dataType": "DATE",
+          "mode": "REQUIRED",
+          "description": "Column birth_date (DATE) in table client"
+        },
+        {
+          "name": "gender",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column gender (TEXT) in table client"
+        },
+        {
+          "name": "district_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column district_id (INTEGER) in table client | FK -> district.district_id"
+        },
+        {
+          "name": "employment_code",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column employment_code (TEXT) in table client"
+        }
+      ],
+      "rows": 200,
+      "foreign_keys": {
+        "district_id": "district.district_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "disp": {
+      "columns": [
+        "disp_id",
+        "client_id",
+        "account_id",
+        "type"
+      ],
+      "fields": [
+        {
+          "name": "disp_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column disp_id (INTEGER) in table disp | PRIMARY KEY"
+        },
+        {
+          "name": "client_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column client_id (INTEGER) in table disp | FK -> client.client_id"
+        },
+        {
+          "name": "account_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column account_id (INTEGER) in table disp | FK -> account.account_id"
+        },
+        {
+          "name": "type",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column type (TEXT) in table disp"
+        }
+      ],
+      "rows": 216,
+      "foreign_keys": {
+        "account_id": "account.account_id",
+        "client_id": "client.client_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "district": {
+      "columns": [
+        "district_id",
+        "district_name",
+        "region",
+        "population",
+        "avg_salary_czk",
+        "unemployment_rate"
+      ],
+      "fields": [
+        {
+          "name": "district_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column district_id (INTEGER) in table district | PRIMARY KEY"
+        },
+        {
+          "name": "district_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column district_name (TEXT) in table district"
+        },
+        {
+          "name": "region",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column region (TEXT) in table district"
+        },
+        {
+          "name": "population",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column population (INTEGER) in table district"
+        },
+        {
+          "name": "avg_salary_czk",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column avg_salary_czk (REAL) in table district"
+        },
+        {
+          "name": "unemployment_rate",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column unemployment_rate (REAL) in table district"
+        }
+      ],
+      "rows": 12,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "district_risk_monthly": {
+      "columns": [
+        "report_month",
+        "district_id",
+        "running_loans",
+        "loans_in_arrears",
+        "outstanding_principal_czk",
+        "avg_account_balance_czk",
+        "unemployed_clients",
+        "avg_salary_czk",
+        "unemployment_rate"
+      ],
+      "fields": [
+        {
+          "name": "report_month",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column report_month (TEXT) in table district_risk_monthly | PRIMARY KEY"
+        },
+        {
+          "name": "district_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column district_id (INTEGER) in table district_risk_monthly | PRIMARY KEY | FK -> district.district_id"
+        },
+        {
+          "name": "running_loans",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column running_loans (INTEGER) in table district_risk_monthly"
+        },
+        {
+          "name": "loans_in_arrears",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column loans_in_arrears (INTEGER) in table district_risk_monthly"
+        },
+        {
+          "name": "outstanding_principal_czk",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column outstanding_principal_czk (REAL) in table district_risk_monthly"
+        },
+        {
+          "name": "avg_account_balance_czk",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column avg_account_balance_czk (REAL) in table district_risk_monthly"
+        },
+        {
+          "name": "unemployed_clients",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column unemployed_clients (INTEGER) in table district_risk_monthly"
+        },
+        {
+          "name": "avg_salary_czk",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column avg_salary_czk (REAL) in table district_risk_monthly"
+        },
+        {
+          "name": "unemployment_rate",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column unemployment_rate (REAL) in table district_risk_monthly"
+        }
+      ],
+      "rows": 48,
+      "foreign_keys": {
+        "district_id": "district.district_id"
+      },
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 801,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-30T17:00:00"
+      }
+    },
+    "loan": {
+      "columns": [
+        "loan_id",
+        "account_id",
+        "date",
+        "amount",
+        "duration",
+        "payments",
+        "status",
+        "missed_installments"
+      ],
+      "fields": [
+        {
+          "name": "loan_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column loan_id (INTEGER) in table loan | PRIMARY KEY"
+        },
+        {
+          "name": "account_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column account_id (INTEGER) in table loan | FK -> account.account_id"
+        },
+        {
+          "name": "date",
+          "dataType": "DATE",
+          "mode": "REQUIRED",
+          "description": "Column date (DATE) in table loan"
+        },
+        {
+          "name": "amount",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column amount (REAL) in table loan"
+        },
+        {
+          "name": "duration",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column duration (INTEGER) in table loan"
+        },
+        {
+          "name": "payments",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column payments (REAL) in table loan"
+        },
+        {
+          "name": "status",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column status (TEXT) in table loan"
+        },
+        {
+          "name": "missed_installments",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column missed_installments (INTEGER) in table loan"
+        }
+      ],
+      "rows": 65,
+      "foreign_keys": {
+        "account_id": "account.account_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "permanent_order": {
+      "columns": [
+        "order_id",
+        "account_id",
+        "bank_to",
+        "account_to",
+        "amount",
+        "k_symbol"
+      ],
+      "fields": [
+        {
+          "name": "order_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column order_id (INTEGER) in table permanent_order | PRIMARY KEY"
+        },
+        {
+          "name": "account_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column account_id (INTEGER) in table permanent_order | FK -> account.account_id"
+        },
+        {
+          "name": "bank_to",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column bank_to (TEXT) in table permanent_order"
+        },
+        {
+          "name": "account_to",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column account_to (TEXT) in table permanent_order"
+        },
+        {
+          "name": "amount",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column amount (REAL) in table permanent_order"
+        },
+        {
+          "name": "k_symbol",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column k_symbol (TEXT) in table permanent_order"
+        }
+      ],
+      "rows": 270,
+      "foreign_keys": {
+        "account_id": "account.account_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "trans": {
+      "columns": [
+        "trans_id",
+        "account_id",
+        "date",
+        "type",
+        "operation",
+        "amount",
+        "balance",
+        "k_symbol",
+        "bank",
+        "account"
+      ],
+      "fields": [
+        {
+          "name": "trans_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column trans_id (INTEGER) in table trans | PRIMARY KEY"
+        },
+        {
+          "name": "account_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column account_id (INTEGER) in table trans | FK -> account.account_id"
+        },
+        {
+          "name": "date",
+          "dataType": "DATE",
+          "mode": "REQUIRED",
+          "description": "Column date (DATE) in table trans"
+        },
+        {
+          "name": "type",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column type (TEXT) in table trans"
+        },
+        {
+          "name": "operation",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column operation (TEXT) in table trans"
+        },
+        {
+          "name": "amount",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column amount (REAL) in table trans"
+        },
+        {
+          "name": "balance",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column balance (REAL) in table trans"
+        },
+        {
+          "name": "k_symbol",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column k_symbol (TEXT) in table trans"
+        },
+        {
+          "name": "bank",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column bank (TEXT) in table trans"
+        },
+        {
+          "name": "account",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column account (TEXT) in table trans"
+        }
+      ],
+      "rows": 21500,
+      "foreign_keys": {
+        "account_id": "account.account_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_charter_bohemia_core_ledger",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T00:00:00"
+      }
+    },
+    "view_current_month_district_risk_2026_08_30": {
+      "columns": [
+        "district_id",
+        "district_name",
+        "region",
+        "report_month",
+        "running_loans",
+        "loans_in_arrears",
+        "outstanding_principal_czk",
+        "avg_account_balance_czk",
+        "unemployed_clients",
+        "avg_salary_czk",
+        "unemployment_rate"
+      ],
+      "fields": [
+        {
+          "name": "district_id",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column district_id (INT) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "district_name",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column district_name (TEXT) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "region",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column region (TEXT) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "report_month",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column report_month (TEXT) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "running_loans",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column running_loans (INT) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "loans_in_arrears",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column loans_in_arrears (INT) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "outstanding_principal_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column outstanding_principal_czk (REAL) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "avg_account_balance_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_account_balance_czk (REAL) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "unemployed_clients",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column unemployed_clients (INT) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "avg_salary_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_salary_czk (REAL) in table view_current_month_district_risk_2026_08_30"
+        },
+        {
+          "name": "unemployment_rate",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column unemployment_rate (REAL) in table view_current_month_district_risk_2026_08_30"
+        }
+      ],
+      "rows": 12,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 805,
+        "op": "Query",
+        "sim_time": "2026-08-30T17:00:00"
+      }
+    },
+    "view_current_month_district_risk_2026_09_29": {
+      "columns": [
+        "district_id",
+        "district_name",
+        "region",
+        "report_month",
+        "running_loans",
+        "loans_in_arrears",
+        "outstanding_principal_czk",
+        "avg_account_balance_czk",
+        "unemployed_clients",
+        "avg_salary_czk",
+        "unemployment_rate"
+      ],
+      "fields": [
+        {
+          "name": "district_id",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column district_id (INT) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "district_name",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column district_name (TEXT) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "region",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column region (TEXT) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "report_month",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column report_month (TEXT) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "running_loans",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column running_loans (INT) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "loans_in_arrears",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column loans_in_arrears (INT) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "outstanding_principal_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column outstanding_principal_czk (REAL) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "avg_account_balance_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_account_balance_czk (REAL) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "unemployed_clients",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column unemployed_clients (INT) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "avg_salary_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_salary_czk (REAL) in table view_current_month_district_risk_2026_09_29"
+        },
+        {
+          "name": "unemployment_rate",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column unemployment_rate (REAL) in table view_current_month_district_risk_2026_09_29"
+        }
+      ],
+      "rows": 12,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 1597,
+        "op": "Query",
+        "sim_time": "2026-09-29T17:00:00"
+      }
+    },
+    "view_current_month_district_risk_2026_10_29": {
+      "columns": [
+        "district_id",
+        "district_name",
+        "region",
+        "report_month",
+        "running_loans",
+        "loans_in_arrears",
+        "outstanding_principal_czk",
+        "avg_account_balance_czk",
+        "unemployed_clients",
+        "avg_salary_czk",
+        "unemployment_rate"
+      ],
+      "fields": [
+        {
+          "name": "district_id",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column district_id (INT) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "district_name",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column district_name (TEXT) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "region",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column region (TEXT) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "report_month",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column report_month (TEXT) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "running_loans",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column running_loans (INT) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "loans_in_arrears",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column loans_in_arrears (INT) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "outstanding_principal_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column outstanding_principal_czk (REAL) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "avg_account_balance_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_account_balance_czk (REAL) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "unemployed_clients",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column unemployed_clients (INT) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "avg_salary_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_salary_czk (REAL) in table view_current_month_district_risk_2026_10_29"
+        },
+        {
+          "name": "unemployment_rate",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column unemployment_rate (REAL) in table view_current_month_district_risk_2026_10_29"
+        }
+      ],
+      "rows": 12,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 2384,
+        "op": "Query",
+        "sim_time": "2026-10-29T17:00:00"
+      }
+    },
+    "view_current_month_district_risk_2026_11_28": {
+      "columns": [
+        "district_id",
+        "district_name",
+        "region",
+        "report_month",
+        "running_loans",
+        "loans_in_arrears",
+        "outstanding_principal_czk",
+        "avg_account_balance_czk",
+        "unemployed_clients",
+        "avg_salary_czk",
+        "unemployment_rate"
+      ],
+      "fields": [
+        {
+          "name": "district_id",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column district_id (INT) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "district_name",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column district_name (TEXT) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "region",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column region (TEXT) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "report_month",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column report_month (TEXT) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "running_loans",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column running_loans (INT) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "loans_in_arrears",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column loans_in_arrears (INT) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "outstanding_principal_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column outstanding_principal_czk (REAL) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "avg_account_balance_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_account_balance_czk (REAL) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "unemployed_clients",
+          "dataType": "INT",
+          "mode": "NULLABLE",
+          "description": "Column unemployed_clients (INT) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "avg_salary_czk",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column avg_salary_czk (REAL) in table view_current_month_district_risk_2026_11_28"
+        },
+        {
+          "name": "unemployment_rate",
+          "dataType": "REAL",
+          "mode": "NULLABLE",
+          "description": "Column unemployment_rate (REAL) in table view_current_month_district_risk_2026_11_28"
+        }
+      ],
+      "rows": 12,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 3175,
+        "op": "Query",
+        "sim_time": "2026-11-28T17:00:00"
+      }
+    },
+    "view_district_count_2026_08_30": {
+      "columns": [
+        "n_districts"
+      ],
+      "fields": [
+        {
+          "name": "n_districts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column n_districts (STRING) in table view_district_count_2026_08_30"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 802,
+        "op": "Query",
+        "sim_time": "2026-08-30T17:00:00"
+      }
+    },
+    "view_district_count_2026_09_29": {
+      "columns": [
+        "n_districts"
+      ],
+      "fields": [
+        {
+          "name": "n_districts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column n_districts (STRING) in table view_district_count_2026_09_29"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 1594,
+        "op": "Query",
+        "sim_time": "2026-09-29T17:00:00"
+      }
+    },
+    "view_district_count_2026_10_29": {
+      "columns": [
+        "n_districts"
+      ],
+      "fields": [
+        {
+          "name": "n_districts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column n_districts (STRING) in table view_district_count_2026_10_29"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 2381,
+        "op": "Query",
+        "sim_time": "2026-10-29T17:00:00"
+      }
+    },
+    "view_district_count_2026_11_28": {
+      "columns": [
+        "n_districts"
+      ],
+      "fields": [
+        {
+          "name": "n_districts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column n_districts (STRING) in table view_district_count_2026_11_28"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 3172,
+        "op": "Query",
+        "sim_time": "2026-11-28T17:00:00"
+      }
+    },
+    "view_monthly_executive_kpis_2026_08_30": {
+      "columns": [
+        "report_month",
+        "bad_loans_bd",
+        "seasoned_loans_90d",
+        "sblr",
+        "ndi_czk"
+      ],
+      "fields": [
+        {
+          "name": "report_month",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column report_month (STRING) in table view_monthly_executive_kpis_2026_08_30"
+        },
+        {
+          "name": "bad_loans_bd",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column bad_loans_bd (STRING) in table view_monthly_executive_kpis_2026_08_30"
+        },
+        {
+          "name": "seasoned_loans_90d",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column seasoned_loans_90d (STRING) in table view_monthly_executive_kpis_2026_08_30"
+        },
+        {
+          "name": "sblr",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column sblr (STRING) in table view_monthly_executive_kpis_2026_08_30"
+        },
+        {
+          "name": "ndi_czk",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column ndi_czk (STRING) in table view_monthly_executive_kpis_2026_08_30"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 804,
+        "op": "Query",
+        "sim_time": "2026-08-30T17:00:00"
+      }
+    },
+    "view_monthly_executive_kpis_2026_09_29": {
+      "columns": [
+        "report_month",
+        "bad_loans_bd",
+        "seasoned_loans_90d",
+        "sblr",
+        "ndi_czk"
+      ],
+      "fields": [
+        {
+          "name": "report_month",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column report_month (STRING) in table view_monthly_executive_kpis_2026_09_29"
+        },
+        {
+          "name": "bad_loans_bd",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column bad_loans_bd (STRING) in table view_monthly_executive_kpis_2026_09_29"
+        },
+        {
+          "name": "seasoned_loans_90d",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column seasoned_loans_90d (STRING) in table view_monthly_executive_kpis_2026_09_29"
+        },
+        {
+          "name": "sblr",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column sblr (STRING) in table view_monthly_executive_kpis_2026_09_29"
+        },
+        {
+          "name": "ndi_czk",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column ndi_czk (STRING) in table view_monthly_executive_kpis_2026_09_29"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 1596,
+        "op": "Query",
+        "sim_time": "2026-09-29T17:00:00"
+      }
+    },
+    "view_monthly_executive_kpis_2026_10_29": {
+      "columns": [
+        "report_month",
+        "bad_loans_bd",
+        "seasoned_loans_90d",
+        "sblr",
+        "ndi_czk"
+      ],
+      "fields": [
+        {
+          "name": "report_month",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column report_month (STRING) in table view_monthly_executive_kpis_2026_10_29"
+        },
+        {
+          "name": "bad_loans_bd",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column bad_loans_bd (STRING) in table view_monthly_executive_kpis_2026_10_29"
+        },
+        {
+          "name": "seasoned_loans_90d",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column seasoned_loans_90d (STRING) in table view_monthly_executive_kpis_2026_10_29"
+        },
+        {
+          "name": "sblr",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column sblr (STRING) in table view_monthly_executive_kpis_2026_10_29"
+        },
+        {
+          "name": "ndi_czk",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column ndi_czk (STRING) in table view_monthly_executive_kpis_2026_10_29"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 2383,
+        "op": "Query",
+        "sim_time": "2026-10-29T17:00:00"
+      }
+    },
+    "view_monthly_executive_kpis_2026_11_28": {
+      "columns": [
+        "report_month",
+        "bad_loans_bd",
+        "seasoned_loans_90d",
+        "sblr",
+        "ndi_czk"
+      ],
+      "fields": [
+        {
+          "name": "report_month",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column report_month (STRING) in table view_monthly_executive_kpis_2026_11_28"
+        },
+        {
+          "name": "bad_loans_bd",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column bad_loans_bd (STRING) in table view_monthly_executive_kpis_2026_11_28"
+        },
+        {
+          "name": "seasoned_loans_90d",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column seasoned_loans_90d (STRING) in table view_monthly_executive_kpis_2026_11_28"
+        },
+        {
+          "name": "sblr",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column sblr (STRING) in table view_monthly_executive_kpis_2026_11_28"
+        },
+        {
+          "name": "ndi_czk",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column ndi_czk (STRING) in table view_monthly_executive_kpis_2026_11_28"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 3174,
+        "op": "Query",
+        "sim_time": "2026-11-28T17:00:00"
+      }
+    }
+  },
+  "views": {
+    "view_current_month_district_risk": {
+      "columns": [
+        "district_id",
+        "district_name",
+        "region",
+        "report_month",
+        "running_loans",
+        "loans_in_arrears",
+        "outstanding_principal_czk",
+        "avg_account_balance_czk",
+        "unemployed_clients",
+        "avg_salary_czk",
+        "unemployment_rate"
+      ],
+      "sql": "SELECT * FROM \"view_current_month_district_risk_2026_11_28\"",
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 3175,
+        "op": "Query",
+        "sim_time": "2026-11-28T17:00:00"
+      },
+      "update_count": 4
+    },
+    "view_district_count": {
+      "columns": [
+        "n_districts"
+      ],
+      "sql": "SELECT * FROM \"view_district_count_2026_11_28\"",
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 3172,
+        "op": "Query",
+        "sim_time": "2026-11-28T17:00:00"
+      },
+      "update_count": 4
+    },
+    "view_monthly_executive_kpis": {
+      "columns": [
+        "report_month",
+        "bad_loans_bd",
+        "seasoned_loans_90d",
+        "sblr",
+        "ndi_czk"
+      ],
+      "sql": "SELECT * FROM \"view_monthly_executive_kpis_2026_11_28\"",
+      "provenance": {
+        "event_id": "evt_10_publish_executive_credit_risk_report",
+        "instruction_index": 3174,
+        "op": "Query",
+        "sim_time": "2026-11-28T17:00:00"
+      },
+      "update_count": 4
+    },
+    "view_ostrava_retraining_summary": {
+      "columns": [
+        "district_id",
+        "district_name",
+        "unemployment_rate",
+        "employed_clients",
+        "unemployed_clients",
+        "retired_clients",
+        "loans_in_arrears",
+        "current_running_loans"
+      ],
+      "sql": "SELECT d.district_id, d.district_name, d.unemployment_rate, SUM(CASE WHEN c.employment_code = 'Z' THEN 1 ELSE 0 END) AS employed_clients, SUM(CASE WHEN c.employment_code = 'N' THEN 1 ELSE 0 END) AS unemployed_clients, SUM(CASE WHEN c.employment_code = 'R' THEN 1 ELSE 0 END) AS retired_clients, COUNT(DISTINCT CASE WHEN l.status = 'D' THEN l.loan_id END) AS loans_in_arrears, COUNT(DISTINCT CASE WHEN l.status = 'C' THEN l.loan_id END) AS current_running_loans FROM district d JOIN client c ON c.district_id = d.district_id LEFT JOIN disp dp ON dp.client_id = c.client_id AND dp.type = 'OWNER' LEFT JOIN account a ON a.account_id = dp.account_id LEFT JOIN loan l ON l.account_id = a.account_id WHERE d.district_name = 'Ostrava-mesto' GROUP BY d.district_id, d.district_name, d.unemployment_rate;",
+      "provenance": {
+        "event_id": "evt_12_ostrava_retraining_rehires",
+        "instruction_index": 2520,
+        "op": "Query",
+        "sim_time": "2026-11-03T09:00:00"
+      },
+      "update_count": 1
+    }
+  },
+  "documents": [
+    "financial_ostravaretrainingrehires_doc_ostrava_retraining_report",
+    "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin",
+    "financial_publishcorebankingcodebook_doc_core_banking_codebook",
+    "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+  ],
+  "document_entries": [
+    {
+      "doc_id": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report",
+      "entry_id": "financial-ostravaretrainingrehires-doc-ostrava-retraining-repo",
+      "title": "Regional Workforce Adaptation Report \u2014 Ostrava-mesto",
+      "summary": "# Regional Workforce Adaptation Report \u2014 Ostrava-mesto Simulation timestamp `2026-11-03 09:00:00` (Day 95). Covers `district_id = 1` (`district_name = 'Ostrava-mesto'`) within the 12-district, 200-client, 180-account, 60-loan, and 17,158-transaction (`trans`) perimeter. ## 1. Terminology | Term | Definition | | --- | --- | | Day 95 Retraining | Municipal programme in `Ostrava-mesto` transitioni...",
+      "provenance": {
+        "event_id": "evt_12_ostrava_retraining_rehires",
+        "instruction_index": 2521,
+        "op": "GenDocument",
+        "sim_time": "2026-11-03T09:00:00"
+      }
+    },
+    {
+      "doc_id": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin",
+      "entry_id": "financial-ostravasteelworksclosure-doc-ostrava-closure-bulleti",
+      "title": "Ostrava Steelworks Closure \u2014 Joint HR & Risk Operational Bulletin",
+      "summary": "# Ostrava Steelworks Closure \u2014 Joint HR & Risk Operational Bulletin Effective `2026-09-14 09:00:00` across `12` rows in `district`, `200` in `client` (`1947-02-22` to `2008-06-10`), `180` in `account` (`2024-10-11` to `2026-04-02`), `216` in `disp`, and `8201` in `trans` (`2024-10-11` to `2026-09-14 22:57:50`; `$21,119,858.95` gross, `$2,575.28` average). ## 1. Terminology | Term | Definition |...",
+      "provenance": {
+        "event_id": "evt_11_ostrava_steelworks_closure",
+        "instruction_index": 1204,
+        "op": "GenDocument",
+        "sim_time": "2026-09-14T09:00:00"
+      }
+    },
+    {
+      "doc_id": "financial_publishcorebankingcodebook_doc_core_banking_codebook",
+      "entry_id": "financial-publishcorebankingcodebook-doc-core-banking-codebook",
+      "title": "Data Governance Core Banking Codebook",
+      "summary": "# Data Governance Core Banking Codebook Snapshot at `2026-08-02 09:00:00`: `district` (12 rows), `client` (200 rows, `1947-02-22` to `2008-06-10`), `account` (180 rows, `2024-10-11` to `2026-04-02`), `disp` (216 rows), `card` (86 rows), `permanent_order` (270 rows, gross `$429,526.00`, avg `$1,590.84`), `loan` (40 rows, `2025-09-01` to `2026-04-28`, gross `$2,955,173.00`, avg `$73,879.32`), `tr...",
+      "provenance": {
+        "event_id": "evt_02_publish_core_banking_codebook",
+        "instruction_index": 69,
+        "op": "GenDocument",
+        "sim_time": "2026-08-02T09:00:00"
+      }
+    },
+    {
+      "doc_id": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report",
+      "entry_id": "financial-publishexecutivecreditriskreport-doc-executive-credi",
+      "title": "Monthly Executive Credit Risk Assessment \u2014 2026-08",
+      "summary": "# Monthly Executive Credit Risk Assessment \u2014 2026-08 Period ending `2026-08-30 18:00:00` (simulation timestamp `2026-08-30 17:00:00`). Covers 12 `district` rows, 200 `client` rows, 180 `account` rows, 46 `loan` rows (3,476,036.00 CZK gross), and 5,486 `trans` rows. ## 1. Terminology & Status Encodings | Stored value / Term | Meaning | Analytical rule | | --- | --- | --- | | `B`, `D` | Bad loan ...",
+      "provenance": {}
+    }
+  ],
+  "glossaries": [
+    {
+      "glossary_id": "financial-assets-glossary",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary",
+      "display_name": "Bohemia Commercial Bank \u2014 Core Banking Codebook (business glossary) Business Glossary",
+      "description": "Canonical business glossary, KPI formulas, status encodings, and reporting caveats for Bohemia Commercial Bank \u2014 Core Banking Codebook (business glossary)."
+    }
+  ],
+  "glossary_categories": [
+    {
+      "category_id": "terminology",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/terminology",
+      "display_name": "Terminology",
+      "description": "Glossary category for Terminology."
+    },
+    {
+      "category_id": "metrics-ostrava-mesto-state-district-id-1",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/metrics-ostrava-mesto-state-district-id-1",
+      "display_name": "Metrics & Ostrava-mesto State (`district_id = 1`)",
+      "description": "Glossary category for Metrics & Ostrava-mesto State (`district_id = 1`)."
+    },
+    {
+      "category_id": "code-status-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/code-status-encodings",
+      "display_name": "Code & Status Encodings",
+      "description": "Glossary category for Code & Status Encodings."
+    },
+    {
+      "category_id": "metrics-thresholds",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/metrics-thresholds",
+      "display_name": "Metrics & Thresholds",
+      "description": "Glossary category for Metrics & Thresholds."
+    },
+    {
+      "category_id": "encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/encodings",
+      "display_name": "Encodings",
+      "description": "Glossary category for Encodings."
+    },
+    {
+      "category_id": "bespoke-metrics",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/bespoke-metrics",
+      "display_name": "Bespoke Metrics",
+      "description": "Glossary category for Bespoke Metrics."
+    },
+    {
+      "category_id": "ledger-status-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/ledger-status-encodings",
+      "display_name": "Ledger & Status Encodings",
+      "description": "Glossary category for Ledger & Status Encodings."
+    },
+    {
+      "category_id": "terminology-status-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/terminology-status-encodings",
+      "display_name": "Terminology & Status Encodings",
+      "description": "Glossary category for Terminology & Status Encodings."
+    },
+    {
+      "category_id": "executive-kpis-metric-formulas-2026-08",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/executive-kpis-metric-formulas-2026-08",
+      "display_name": "Executive KPIs & Metric Formulas (2026-08)",
+      "description": "Glossary category for Executive KPIs & Metric Formulas (2026-08)."
+    },
+    {
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/district-credit-risk-snapshot-2026-08",
+      "display_name": "District Credit Risk Snapshot (`2026-08`)",
+      "description": "Glossary category for District Credit Risk Snapshot (`2026-08`)."
+    },
+    {
+      "category_id": "terminology-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/terminology-encodings",
+      "display_name": "Terminology & Encodings",
+      "description": "Glossary category for Terminology & Encodings."
+    },
+    {
+      "category_id": "executive-metrics-2026-09",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/executive-metrics-2026-09",
+      "display_name": "Executive Metrics (`2026-09`)",
+      "description": "Glossary category for Executive Metrics (`2026-09`)."
+    },
+    {
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "display_name": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "description": "Glossary category for District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)."
+    },
+    {
+      "category_id": "terminology-metrics",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/terminology-metrics",
+      "display_name": "Terminology & Metrics",
+      "description": "Glossary category for Terminology & Metrics."
+    },
+    {
+      "category_id": "status-transaction-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/status-transaction-encodings",
+      "display_name": "Status & Transaction Encodings",
+      "description": "Glossary category for Status & Transaction Encodings."
+    },
+    {
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/district-credit-risk-snapshot-report-month-2026-10",
+      "display_name": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "description": "Glossary category for District Credit Risk Snapshot (`report_month = '2026-10'`)."
+    },
+    {
+      "category_id": "executive-metrics-formulas-2026-11",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/executive-metrics-formulas-2026-11",
+      "display_name": "Executive Metrics & Formulas (`2026-11`)",
+      "description": "Glossary category for Executive Metrics & Formulas (`2026-11`)."
+    },
+    {
+      "category_id": "status-category-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/status-category-encodings",
+      "display_name": "Status & Category Encodings",
+      "description": "Glossary category for Status & Category Encodings."
+    },
+    {
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/categories/district-credit-risk-snapshot-report-month-2026-11",
+      "display_name": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "description": "Glossary category for District Credit Risk Snapshot (`report_month = '2026-11'`)."
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term_id": "day-95-retraining",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/day-95-retraining",
+      "display_name": "Day 95 Retraining",
+      "description": "Municipal programme in `Ostrava-mesto` transitioning ~50% of displaced workers from `employment_code = 'N'` back to `'Z'`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "salary-run",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/salary-run",
+      "display_name": "Salary Run",
+      "description": "Monthly batch posting `PRIJEM` credits in `trans`, funding subsequent `UVER` loan installment debits.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "loan-cure",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/loan-cure",
+      "display_name": "Loan Cure",
+      "description": "Settlement of missed `UVER` installments from resumed payroll, reverting `loan` status from `'D'` to `'C'`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "district-unemployment-rate",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/district-unemployment-rate",
+      "display_name": "District Unemployment Rate",
+      "description": "`13.21` (`unemployment_rate` post-Day 95 retraining).",
+      "category": "Metrics & Ostrava-mesto State (`district_id = 1`)",
+      "category_id": "metrics-ostrava-mesto-state-district-id-1",
+      "kind": "metric_formula",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "workforce-distribution",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/workforce-distribution",
+      "display_name": "Workforce Distribution",
+      "description": "`28` `employed_clients` (`employment_code = 'Z'`), `7` `unemployed_clients` (`employment_code = 'N'`), and `18` `retired_clients` (53 total tracked clients in `district_id = 1`).",
+      "category": "Metrics & Ostrava-mesto State (`district_id = 1`)",
+      "category_id": "metrics-ostrava-mesto-state-district-id-1",
+      "kind": "metric_formula",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "active-district-loan-book",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/active-district-loan-book",
+      "display_name": "Active District Loan Book",
+      "description": "`9` `current_running_loans` (`'C'`) + `3` `loans_in_arrears` (`'D'`).",
+      "category": "Metrics & Ostrava-mesto State (`district_id = 1`)",
+      "category_id": "metrics-ostrava-mesto-state-district-id-1",
+      "kind": "metric_formula",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "global-portfolio-benchmarks",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/global-portfolio-benchmarks",
+      "display_name": "Global Portfolio Benchmarks",
+      "description": "`loan`: 60 rows (`$4,576,753.00` gross, `$76,279.22` average); `permanent_order`: 270 rows (`$429,526.00` gross, `$1,590.84` average); `trans`: 17,158 rows (`$37,582,514.25` gross, `$2,190.38` average).",
+      "category": "Metrics & Ostrava-mesto State (`district_id = 1`)",
+      "category_id": "metrics-ostrava-mesto-state-district-id-1",
+      "kind": "metric_formula",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "z",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/z",
+      "display_name": "'Z'",
+      "description": "`client` (`employment_code`) | Meaning: Employed client (28 in `Ostrava-mesto`). | Counts as Active / Performing: Yes",
+      "category": "Code & Status Encodings",
+      "category_id": "code-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "n",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/n",
+      "display_name": "'N'",
+      "description": "`client` (`employment_code`) | Meaning: Unemployed / displaced client (7 in `Ostrava-mesto`). | Counts as Active / Performing: No",
+      "category": "Code & Status Encodings",
+      "category_id": "code-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "c",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/c",
+      "display_name": "'C'",
+      "description": "`loan` (`status`) | Meaning: Current running loan (9 in `Ostrava-mesto`). | Counts as Active / Performing: Yes",
+      "category": "Code & Status Encodings",
+      "category_id": "code-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "d",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/d",
+      "display_name": "'D'",
+      "description": "`loan` (`status`) | Meaning: Running loan in arrears (3 in `Ostrava-mesto`). | Counts as Active / Performing: No (until cured)",
+      "category": "Code & Status Encodings",
+      "category_id": "code-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "prijem",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/prijem",
+      "display_name": "'PRIJEM'",
+      "description": "`trans` | Meaning: Credit transaction (includes regular monthly payroll credits). | Counts as Active / Performing: Yes",
+      "category": "Code & Status Encodings",
+      "category_id": "code-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "uver",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/uver",
+      "display_name": "'UVER'",
+      "description": "`trans` / `permanent_order` | Meaning: Loan installment payment. | Counts as Active / Performing: Yes",
+      "category": "Code & Status Encodings",
+      "category_id": "code-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_ostravaretrainingrehires_doc_ostrava_retraining_report"
+    },
+    {
+      "term_id": "ostrava-mesto",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/ostrava-mesto",
+      "display_name": "Ostrava-mesto",
+      "description": "Target `district` of the `2026-09-14 09:00:00` steelworks closure.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "reclassified-z-to-n",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/reclassified-z-to-n",
+      "display_name": "reclassified Z to N",
+      "description": "Internal code phrase applied to `~40%` of `Ostrava-mesto` `client` records at `2026-09-14 09:00:00`, halting recurring payroll credits.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "relocation-withdrawal",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/relocation-withdrawal",
+      "display_name": "Relocation withdrawal",
+      "description": "Immediate one-off `VYBER` cash withdrawal on owned `account` rows for living and relocation expenses following the `Ostrava-mesto` closure.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "residual-balance",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/residual-balance",
+      "display_name": "Residual balance",
+      "description": "Post-withdrawal `trans` balance floor of `0`\u2013`500` CZK on affected `account` rows.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "affected-client-share",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/affected-client-share",
+      "display_name": "Affected Client Share",
+      "description": "COUNT(`client` WHERE status is `reclassified Z to N`) \u00f7 COUNT(`client` in `Ostrava-mesto`) \u2248 `40%`.",
+      "category": "Metrics & Thresholds",
+      "category_id": "metrics-thresholds",
+      "kind": "metric_formula",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "post-closure-residual-balance",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/post-closure-residual-balance",
+      "display_name": "Post-Closure Residual Balance",
+      "description": "`trans` running balance after the one-off `VYBER` withdrawal on `2026-09-14`, bounded strictly between `0` and `500` CZK.",
+      "category": "Metrics & Thresholds",
+      "category_id": "metrics-thresholds",
+      "kind": "metric_formula",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "closure-withdrawal-amount",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/closure-withdrawal-amount",
+      "display_name": "Closure Withdrawal Amount",
+      "description": "Pre-closure `account` balance minus residual balance (`0`\u2013`500` CZK), posted as a single `VYBER` row in `trans`.",
+      "category": "Metrics & Thresholds",
+      "category_id": "metrics-thresholds",
+      "kind": "metric_formula",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "z-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/z-2",
+      "display_name": "Z",
+      "description": "Pre-closure `client` classification code (undecoded per policy). | Counts toward active payroll: Yes",
+      "category": "Encodings",
+      "category_id": "encodings",
+      "kind": "term",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "n-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/n-2",
+      "display_name": "N",
+      "description": "Post-closure `client` classification code for `reclassified Z to N` (undecoded per policy). | Counts toward active payroll: No",
+      "category": "Encodings",
+      "category_id": "encodings",
+      "kind": "term",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "vyber",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/vyber",
+      "display_name": "VYBER",
+      "description": "Cash withdrawal transaction code in `trans`; captures the one-off living and relocation drawdown. | Counts toward active payroll: No",
+      "category": "Encodings",
+      "category_id": "encodings",
+      "kind": "term",
+      "source_doc": "financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin"
+    },
+    {
+      "term_id": "loans-in-arrears",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/loans-in-arrears",
+      "display_name": "Loans in Arrears",
+      "description": "Delinquent running contracts (`loan.status = 'D'`).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "bad-loans",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/bad-loans",
+      "display_name": "Bad Loans",
+      "description": "Non-performing or defaulted loans (`loan.status IN ('B', 'D')`).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "statement-fee-posting",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/statement-fee-posting",
+      "display_name": "Statement Fee Posting",
+      "description": "Monthly fee rows posted with `trans.type = 'VYBER'`, `trans.operation = 'POPLATEK'`, `trans.k_symbol = 'SLUZBY'`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "net-cash-flow",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/net-cash-flow",
+      "display_name": "Net Cash Flow",
+      "description": "Sign `trans.amount` (`amount > 0`) by `trans.type`: `+amount` for `PRIJEM`, `-amount` for `VYDAJ` and `VYBER`.",
+      "category": "Bespoke Metrics",
+      "category_id": "bespoke-metrics",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "seasoned-bad-loan-ratio-sblr",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/seasoned-bad-loan-ratio-sblr",
+      "display_name": "Seasoned Bad Loan Ratio (SBLR)",
+      "description": "`COUNT(loan.status IN ('B', 'D')) / COUNT(*)` from `loan` where `loan.date <= date(reporting_date, '-90 days')`.",
+      "category": "Bespoke Metrics",
+      "category_id": "bespoke-metrics",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "net-deposit-inflow-ndi",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/net-deposit-inflow-ndi",
+      "display_name": "Net Deposit Inflow (NDI)",
+      "description": "`SUM(trans.amount)` for `trans.type = 'PRIJEM'` where `COALESCE(trans.k_symbol, '') NOT IN ('UVER', 'UROK')` minus `SUM(trans.amount)` for `trans.type IN ('VYDAJ', 'VYBER')` where `COALESCE(trans.k_symbol, '') != 'UVER'`.",
+      "category": "Bespoke Metrics",
+      "category_id": "bespoke-metrics",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "trans-type",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/trans-type",
+      "display_name": "trans.type",
+      "description": "`PRIJEM` / `VYDAJ` / `VYBER` | Meaning: Credit inflow / Debit transfer / Cash or fee withdrawal | Application / Rule: `+amount` for `PRIJEM`; `-amount` for `VYDAJ`, `VYBER`",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "trans-operation",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/trans-operation",
+      "display_name": "trans.operation",
+      "description": "`VKLAD` / `PREVOD Z UCTU` / `PREVOD NA UCET` | Meaning: Cash deposit / Incoming transfer / Outgoing transfer | Application / Rule: Standard transfer/deposit",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "trans-operation-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/trans-operation-2",
+      "display_name": "trans.operation",
+      "description": "`VYBER KARTOU` / `VYBER` / `POPLATEK` / `UROK` | Meaning: Card payment / ATM-teller cash / Fee charge / Credited interest | Application / Rule: `UROK` excluded from NDI",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "trans-k-symbol",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/trans-k-symbol",
+      "display_name": "trans.k_symbol",
+      "description": "`SIPO` / `POJISTNE` / `LEASING` / `DUCHOD` | Meaning: Utilities / Insurance / Leasing / State pension credit | Application / Rule: Included in NDI",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "trans-k-symbol-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/trans-k-symbol-2",
+      "display_name": "trans.k_symbol",
+      "description": "`SLUZBY` / `UROK` / `SANKC. UROK` / `NULL` | Meaning: Statement fee / Interest credit / Penalty interest / None | Application / Rule: `UROK` excluded from NDI inflows",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "trans-k-symbol-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/trans-k-symbol-3",
+      "display_name": "trans.k_symbol",
+      "description": "`UVER` | Meaning: Loan disbursement (`PRIJEM`) or instalment (`VYDAJ`) | Application / Rule: Excluded from NDI",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "account-frequency",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/account-frequency",
+      "display_name": "account.frequency",
+      "description": "`POPLATEK MESICNE` / `POPLATEK TYDNE` / `POPLATEK PO OBRATU` | Meaning: Monthly / Weekly / Per-transaction statement | Application / Rule: 30 CZK/mo; 15 CZK/wk (60/mo); 2 CZK/trans",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "loan-status",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/loan-status",
+      "display_name": "loan.status",
+      "description": "`A` / `B` / `C` / `D` | Meaning: Paid off / Defaulted / Current / In arrears | Application / Rule: `B`, `D` count as Bad Loans in SBLR",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "client-employment-code",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/client-employment-code",
+      "display_name": "client.employment_code",
+      "description": "`Z` / `N` / `R` | Meaning: Employed (zamestnany) / Unemployed (nezamestnany) / Retired (duchodce) | Application / Rule: Client segmentation",
+      "category": "Ledger & Status Encodings",
+      "category_id": "ledger-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishcorebankingcodebook_doc_core_banking_codebook"
+    },
+    {
+      "term_id": "b-d",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/b-d",
+      "display_name": "B`, `D",
+      "description": "Bad loan statuses (`loan.status`) | Analytical rule: Count toward `bad_loans_bd` and `loans_in_arrears`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "n-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/n-3",
+      "display_name": "N",
+      "description": "Unemployed client (`client.employment_code`) | Analytical rule: Counts toward `unemployed_clients`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "prijem-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/prijem-2",
+      "display_name": "PRIJEM",
+      "description": "Credit transaction (`trans.type`) | Analytical rule: Included in NDI unless loan disbursement or `UROK`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "vydaj-vyber",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/vydaj-vyber",
+      "display_name": "VYDAJ`, `VYBER",
+      "description": "Debit transaction (`trans.type`) | Analytical rule: Subtracted in NDI unless `UVER`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "urok",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/urok",
+      "display_name": "UROK",
+      "description": "Interest credit (`trans.k_symbol`) | Analytical rule: Excluded from NDI inflows",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "uver-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/uver-2",
+      "display_name": "UVER",
+      "description": "Loan installment debit (`trans.k_symbol`) | Analytical rule: Excluded from NDI outflows",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "seasoned-bad-loan-ratio-sblr-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/seasoned-bad-loan-ratio-sblr-2",
+      "display_name": "Seasoned Bad Loan Ratio (`sblr`)",
+      "description": "`bad_loans_bd` (loans in `status IN ('B', 'D')`) \u00f7 `seasoned_loans_90d` (loans originated \u2265 90 days before reporting date). For `2026-08`: `1 \u00f7 40 = 0.025` (2.5%).",
+      "category": "Executive KPIs & Metric Formulas (2026-08)",
+      "category_id": "executive-kpis-metric-formulas-2026-08",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "net-deposit-inflow-ndi-czk",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/net-deposit-inflow-ndi-czk",
+      "display_name": "Net Deposit Inflow (`ndi_czk`)",
+      "description": "`SUM(trans.amount)` for `type = 'PRIJEM'` (excluding loan disbursements and `k_symbol = 'UROK'`) minus `SUM(trans.amount)` for `type IN ('VYDAJ', 'VYBER')` (excluding `k_symbol = 'UVER'`). For `2026-08`: `0.0` CZK.",
+      "category": "Executive KPIs & Metric Formulas (2026-08)",
+      "category_id": "executive-kpis-metric-formulas-2026-08",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-1",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-1",
+      "display_name": "1",
+      "description": "Ostrava-mesto | region: north Moravia | running_loans: 10 | loans_in_arrears: 0 | outstanding_principal_czk: 677879.0 | avg_account_balance_czk: 40325.62 | avg_salary_czk: 10673.0 | unemployment_rate: 6.43",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-2",
+      "display_name": "2",
+      "description": "Hl.m. Praha | region: Praha | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 91224.0 | avg_account_balance_czk: 39067.61 | avg_salary_czk: 12541.5 | unemployment_rate: 0.6",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-3",
+      "display_name": "3",
+      "description": "Brno-mesto | region: Jihomoravsky kraj | running_loans: 1 | loans_in_arrears: 0 | outstanding_principal_czk: 92300.0 | avg_account_balance_czk: 31940.03 | avg_salary_czk: 9897.0 | unemployment_rate: 1.6",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-4",
+      "display_name": "4",
+      "description": "Plzen-mesto | region: Plzensky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 231486.0 | avg_account_balance_czk: 48514.34 | avg_salary_czk: 10787.0 | unemployment_rate: 2.1",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-5",
+      "display_name": "5",
+      "description": "Olomouc | region: Olomoucky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 236965.0 | avg_account_balance_czk: 43006.81 | avg_salary_czk: 8944.0 | unemployment_rate: 4.2",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-6",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-6",
+      "display_name": "6",
+      "description": "Ceske Budejovice | region: Jihocesky kraj | running_loans: 4 | loans_in_arrears: 1 | outstanding_principal_czk: 249172.0 | avg_account_balance_czk: 48309.13 | avg_salary_czk: 10045.0 | unemployment_rate: 1.7",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-7",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-7",
+      "display_name": "7",
+      "description": "Hradec Kralove | region: Kralovehradecky kraj | running_loans: 4 | loans_in_arrears: 0 | outstanding_principal_czk: 308052.0 | avg_account_balance_czk: 37993.83 | avg_salary_czk: 9425.0 | unemployment_rate: 2.5",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-8",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-8",
+      "display_name": "8",
+      "description": "Pardubice | region: Pardubicky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 159650.0 | avg_account_balance_czk: 36177.73 | avg_salary_czk: 9538.0 | unemployment_rate: 2.8",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-9",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-9",
+      "display_name": "9",
+      "description": "Zlin | region: Zlinsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 64524.0 | avg_account_balance_czk: 28046.08 | avg_salary_czk: 9624.0 | unemployment_rate: 2.3",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-10",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-10",
+      "display_name": "10",
+      "description": "Liberec | region: Liberecky kraj | running_loans: 3 | loans_in_arrears: 0 | outstanding_principal_czk: 165204.0 | avg_account_balance_czk: 37800.32 | avg_salary_czk: 9198.0 | unemployment_rate: 4.0",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-11",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-11",
+      "display_name": "11",
+      "description": "Karvina | region: Moravskoslezsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 149002.0 | avg_account_balance_czk: 30535.43 | avg_salary_czk: 10177.0 | unemployment_rate: 7.7",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "term-12",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-12",
+      "display_name": "12",
+      "description": "Opava | region: Moravskoslezsky kraj | running_loans: 5 | loans_in_arrears: 0 | outstanding_principal_czk: 322072.0 | avg_account_balance_czk: 43126.57 | avg_salary_czk: 8902.0 | unemployment_rate: 4.7",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report"
+    },
+    {
+      "term_id": "b-d-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/b-d-2",
+      "display_name": "B`, `D",
+      "description": "Bad loan statuses (`loan.status`) | Analytical rule: Count toward `bad_loans_bd` and `loans_in_arrears`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "n-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/n-4",
+      "display_name": "N",
+      "description": "Unemployed client (`client.employment_code`) | Analytical rule: Counts toward `unemployed_clients`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "prijem-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/prijem-3",
+      "display_name": "PRIJEM",
+      "description": "Credit transaction (`trans.type`) | Analytical rule: Included in NDI unless loan disbursement or `UROK`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "vydaj-vyber-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/vydaj-vyber-2",
+      "display_name": "VYDAJ`, `VYBER",
+      "description": "Debit transaction (`trans.type`) | Analytical rule: Subtracted in NDI unless `UVER`",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "urok-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/urok-2",
+      "display_name": "UROK",
+      "description": "Interest credit (`trans.k_symbol`) | Analytical rule: Excluded from NDI inflows",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "uver-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/uver-3",
+      "display_name": "UVER",
+      "description": "Loan installment debit (`trans.k_symbol`) | Analytical rule: Excluded from NDI outflows",
+      "category": "Terminology & Status Encodings",
+      "category_id": "terminology-status-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "seasoned-bad-loan-ratio-sblr-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/seasoned-bad-loan-ratio-sblr-3",
+      "display_name": "Seasoned Bad Loan Ratio (`sblr`)",
+      "description": "`bad_loans_bd` (loans in `status IN ('B', 'D')`) \u00f7 `seasoned_loans_90d` (loans originated \u2265 90 days before reporting date). For `2026-08`: `1 \u00f7 40 = 0.025` (2.5%).",
+      "category": "Executive KPIs & Metric Formulas (2026-08)",
+      "category_id": "executive-kpis-metric-formulas-2026-08",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "net-deposit-inflow-ndi-czk-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/net-deposit-inflow-ndi-czk-2",
+      "display_name": "Net Deposit Inflow (`ndi_czk`)",
+      "description": "`SUM(trans.amount)` for `type = 'PRIJEM'` (excluding loan disbursements and `k_symbol = 'UROK'`) minus `SUM(trans.amount)` for `type IN ('VYDAJ', 'VYBER')` (excluding `k_symbol = 'UVER'`). For `2026-08`: `0.0` CZK.",
+      "category": "Executive KPIs & Metric Formulas (2026-08)",
+      "category_id": "executive-kpis-metric-formulas-2026-08",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-1-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-1-2",
+      "display_name": "1",
+      "description": "Ostrava-mesto | region: north Moravia | running_loans: 10 | loans_in_arrears: 0 | outstanding_principal_czk: 677879.0 | avg_account_balance_czk: 40325.62 | avg_salary_czk: 10673.0 | unemployment_rate: 6.43",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-2-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-2-2",
+      "display_name": "2",
+      "description": "Hl.m. Praha | region: Praha | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 91224.0 | avg_account_balance_czk: 39067.61 | avg_salary_czk: 12541.5 | unemployment_rate: 0.6",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-3-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-3-2",
+      "display_name": "3",
+      "description": "Brno-mesto | region: Jihomoravsky kraj | running_loans: 1 | loans_in_arrears: 0 | outstanding_principal_czk: 92300.0 | avg_account_balance_czk: 31940.03 | avg_salary_czk: 9897.0 | unemployment_rate: 1.6",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-4-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-4-2",
+      "display_name": "4",
+      "description": "Plzen-mesto | region: Plzensky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 231486.0 | avg_account_balance_czk: 48514.34 | avg_salary_czk: 10787.0 | unemployment_rate: 2.1",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-5-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-5-2",
+      "display_name": "5",
+      "description": "Olomouc | region: Olomoucky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 236965.0 | avg_account_balance_czk: 43006.81 | avg_salary_czk: 8944.0 | unemployment_rate: 4.2",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-6-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-6-2",
+      "display_name": "6",
+      "description": "Ceske Budejovice | region: Jihocesky kraj | running_loans: 4 | loans_in_arrears: 1 | outstanding_principal_czk: 249172.0 | avg_account_balance_czk: 48309.13 | avg_salary_czk: 10045.0 | unemployment_rate: 1.7",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-7-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-7-2",
+      "display_name": "7",
+      "description": "Hradec Kralove | region: Kralovehradecky kraj | running_loans: 4 | loans_in_arrears: 0 | outstanding_principal_czk: 308052.0 | avg_account_balance_czk: 37993.83 | avg_salary_czk: 9425.0 | unemployment_rate: 2.5",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-8-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-8-2",
+      "display_name": "8",
+      "description": "Pardubice | region: Pardubicky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 159650.0 | avg_account_balance_czk: 36177.73 | avg_salary_czk: 9538.0 | unemployment_rate: 2.8",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-9-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-9-2",
+      "display_name": "9",
+      "description": "Zlin | region: Zlinsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 64524.0 | avg_account_balance_czk: 28046.08 | avg_salary_czk: 9624.0 | unemployment_rate: 2.3",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-10-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-10-2",
+      "display_name": "10",
+      "description": "Liberec | region: Liberecky kraj | running_loans: 3 | loans_in_arrears: 0 | outstanding_principal_czk: 165204.0 | avg_account_balance_czk: 37800.32 | avg_salary_czk: 9198.0 | unemployment_rate: 4.0",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-11-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-11-2",
+      "display_name": "11",
+      "description": "Karvina | region: Moravskoslezsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 149002.0 | avg_account_balance_czk: 30535.43 | avg_salary_czk: 10177.0 | unemployment_rate: 7.7",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "term-12-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-12-2",
+      "display_name": "12",
+      "description": "Opava | region: Moravskoslezsky kraj | running_loans: 5 | loans_in_arrears: 0 | outstanding_principal_czk: 322072.0 | avg_account_balance_czk: 43126.57 | avg_salary_czk: 8902.0 | unemployment_rate: 4.7",
+      "category": "District Credit Risk Snapshot (`2026-08`)",
+      "category_id": "district-credit-risk-snapshot-2026-08",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_08_30"
+    },
+    {
+      "term_id": "b-d-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/b-d-3",
+      "display_name": "B`, `D",
+      "description": "Loan `status` in default or arrears (`bad_loans_bd`). | Counts / Usage: Numerator in SBLR; counts toward `loans_in_arrears`.",
+      "category": "Terminology & Encodings",
+      "category_id": "terminology-encodings",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "n-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/n-5",
+      "display_name": "N",
+      "description": "Client `employment_code` for unemployed status. | Counts / Usage: Counts toward `unemployed_clients`.",
+      "category": "Terminology & Encodings",
+      "category_id": "terminology-encodings",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "prijem-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/prijem-4",
+      "display_name": "PRIJEM",
+      "description": "Credit transaction `type` in `trans`. | Counts / Usage: Positive flow in NDI (excluding loan disbursements and `UROK`).",
+      "category": "Terminology & Encodings",
+      "category_id": "terminology-encodings",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "vydaj-vyber-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/vydaj-vyber-3",
+      "display_name": "VYDAJ`, `VYBER",
+      "description": "Debit/withdrawal transaction `type` in `trans`. | Counts / Usage: Negative flow in NDI (excluding `UVER`).",
+      "category": "Terminology & Encodings",
+      "category_id": "terminology-encodings",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "urok-uver",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/urok-uver",
+      "display_name": "UROK`, `UVER",
+      "description": "Transaction `k_symbol` for interest (`UROK`) and loan installments (`UVER`). | Counts / Usage: Excluded from NDI.",
+      "category": "Terminology & Encodings",
+      "category_id": "terminology-encodings",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "seasoned-bad-loan-ratio-sblr-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/seasoned-bad-loan-ratio-sblr-4",
+      "display_name": "Seasoned Bad Loan Ratio (SBLR)",
+      "description": "loans in status `B` or `D` (`bad_loans_bd` = 1) \u00f7 loans originated \u2265 90 days before the reporting date (`seasoned_loans_90d` = 40) = **0.025** (2.5%).",
+      "category": "Executive Metrics (`2026-09`)",
+      "category_id": "executive-metrics-2026-09",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "net-deposit-inflow-ndi-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/net-deposit-inflow-ndi-2",
+      "display_name": "Net Deposit Inflow (NDI)",
+      "description": "`PRIJEM` credits (excluding loan disbursements and `UROK` interest) \u2212 `VYDAJ`/`VYBER` debits (excluding `UVER` installments) = **0.0 CZK** (`ndi_czk`).",
+      "category": "Executive Metrics (`2026-09`)",
+      "category_id": "executive-metrics-2026-09",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-1-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-1-3",
+      "display_name": "1",
+      "description": "Ostrava-mesto | region: north Moravia | running_loans: 11 | loans_in_arrears: 0 | outstanding_principal_czk: 724864.0 | avg_account_balance_czk: 60503.49 | unemployed_clients: 14 | avg_salary_czk: 10673.0 | unemployment_rate: 6.43",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-10-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-10-3",
+      "display_name": "10",
+      "description": "Liberec | region: Liberecky kraj | running_loans: 6 | loans_in_arrears: 0 | outstanding_principal_czk: 425828.0 | avg_account_balance_czk: 72353.06 | unemployed_clients: 0 | avg_salary_czk: 9198.0 | unemployment_rate: 4.0",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-12-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-12-3",
+      "display_name": "12",
+      "description": "Opava | region: Moravskoslezsky kraj | running_loans: 5 | loans_in_arrears: 0 | outstanding_principal_czk: 311529.0 | avg_account_balance_czk: 59970.83 | unemployed_clients: 0 | avg_salary_czk: 8902.0 | unemployment_rate: 4.7",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-6-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-6-3",
+      "display_name": "6",
+      "description": "Ceske Budejovice | region: Jihocesky kraj | running_loans: 5 | loans_in_arrears: 1 | outstanding_principal_czk: 308300.0 | avg_account_balance_czk: 59769.55 | unemployed_clients: 0 | avg_salary_czk: 10045.0 | unemployment_rate: 1.7",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-7-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-7-3",
+      "display_name": "7",
+      "description": "Hradec Kralove | region: Kralovehradecky kraj | running_loans: 4 | loans_in_arrears: 0 | outstanding_principal_czk: 296499.0 | avg_account_balance_czk: 52474.54 | unemployed_clients: 0 | avg_salary_czk: 9425.0 | unemployment_rate: 2.5",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-5-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-5-3",
+      "display_name": "5",
+      "description": "Olomouc | region: Olomoucky kraj | running_loans: 3 | loans_in_arrears: 0 | outstanding_principal_czk: 264312.0 | avg_account_balance_czk: 54836.04 | unemployed_clients: 0 | avg_salary_czk: 8944.0 | unemployment_rate: 4.2",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-4-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-4-3",
+      "display_name": "4",
+      "description": "Plzen-mesto | region: Plzensky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 227300.0 | avg_account_balance_czk: 63376.81 | unemployed_clients: 0 | avg_salary_czk: 10787.0 | unemployment_rate: 2.1",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-8-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-8-3",
+      "display_name": "8",
+      "description": "Pardubice | region: Pardubicky kraj | running_loans: 3 | loans_in_arrears: 0 | outstanding_principal_czk: 185773.0 | avg_account_balance_czk: 54117.65 | unemployed_clients: 0 | avg_salary_czk: 9538.0 | unemployment_rate: 2.8",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-11-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-11-3",
+      "display_name": "11",
+      "description": "Karvina | region: Moravskoslezsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 144534.0 | avg_account_balance_czk: 47093.09 | unemployed_clients: 0 | avg_salary_czk: 10177.0 | unemployment_rate: 7.7",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-3-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-3-3",
+      "display_name": "3",
+      "description": "Brno-mesto | region: Jihomoravsky kraj | running_loans: 1 | loans_in_arrears: 0 | outstanding_principal_czk: 89393.0 | avg_account_balance_czk: 46539.77 | unemployed_clients: 0 | avg_salary_czk: 9897.0 | unemployment_rate: 1.6",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-2-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-2-3",
+      "display_name": "2",
+      "description": "Hl.m. Praha | region: Praha | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 85739.0 | avg_account_balance_czk: 55250.27 | unemployed_clients: 0 | avg_salary_czk: 12541.5 | unemployment_rate: 0.6",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "term-9-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-9-3",
+      "display_name": "9",
+      "description": "Zlin | region: Zlinsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 61031.0 | avg_account_balance_czk: 39481.61 | unemployed_clients: 0 | avg_salary_czk: 9624.0 | unemployment_rate: 2.3",
+      "category": "District Credit Risk & Demographic Snapshot (`report_month = '2026-09'`)",
+      "category_id": "district-credit-risk-demographic-snapshot-report-month-2026-09",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_09_29"
+    },
+    {
+      "term_id": "sblr",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/sblr",
+      "display_name": "SBLR",
+      "description": "Seasoned Bad Loan Ratio: loans in status `'B'` or `'D'` \u00f7 loans originated \u2265 90 days before reporting date.",
+      "category": "Terminology & Metrics",
+      "category_id": "terminology-metrics",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "ndi",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/ndi",
+      "display_name": "NDI",
+      "description": "Net Deposit Inflow: `PRIJEM` credits (excluding loan disbursements and `UROK` interest) minus `VYDAJ`/`VYBER` debits (excluding `UVER` installments).",
+      "category": "Terminology & Metrics",
+      "category_id": "terminology-metrics",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "unemployed-clients",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/unemployed-clients",
+      "display_name": "unemployed_clients",
+      "description": "Clients in district with `employment_code = 'N'`.",
+      "category": "Terminology & Metrics",
+      "category_id": "terminology-metrics",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-2026-10-sblr",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-2026-10-sblr",
+      "display_name": "2026-10 SBLR",
+      "description": "`0.1` (`bad_loans_bd` = 4 \u00f7 `seasoned_loans_90d` = 40).",
+      "category": "Terminology & Metrics",
+      "category_id": "terminology-metrics",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-2026-10-ndi",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-2026-10-ndi",
+      "display_name": "2026-10 NDI",
+      "description": "`0.0` CZK (`ndi_czk`).",
+      "category": "Terminology & Metrics",
+      "category_id": "terminology-metrics",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "b-d-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/b-d-4",
+      "display_name": "'B'`, `'D'",
+      "description": "Loan status: bad / in arrears (`loans_in_arrears`, `bad_loans_bd`) | Counts in KPI: Yes (`SBLR` numerator)",
+      "category": "Status & Transaction Encodings",
+      "category_id": "status-transaction-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "n-6",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/n-6",
+      "display_name": "'N'",
+      "description": "Client `employment_code`: unemployed | Counts in KPI: Yes (`unemployed_clients`)",
+      "category": "Status & Transaction Encodings",
+      "category_id": "status-transaction-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "prijem-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/prijem-5",
+      "display_name": "'PRIJEM'",
+      "description": "Credit transaction | Counts in KPI: Yes (`NDI` inflow, excl. loan disb. & `'UROK'`)",
+      "category": "Status & Transaction Encodings",
+      "category_id": "status-transaction-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "vydaj-vyber-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/vydaj-vyber-4",
+      "display_name": "'VYDAJ'`, `'VYBER'",
+      "description": "Debit / withdrawal transaction | Counts in KPI: Yes (`NDI` outflow, excl. `'UVER'`)",
+      "category": "Status & Transaction Encodings",
+      "category_id": "status-transaction-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "urok-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/urok-3",
+      "display_name": "'UROK'",
+      "description": "Interest credit | Counts in KPI: No (excluded from `NDI`)",
+      "category": "Status & Transaction Encodings",
+      "category_id": "status-transaction-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "uver-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/uver-4",
+      "display_name": "'UVER'",
+      "description": "Loan installment debit | Counts in KPI: No (excluded from `NDI`)",
+      "category": "Status & Transaction Encodings",
+      "category_id": "status-transaction-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-6-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-6-4",
+      "display_name": "6",
+      "description": "Ceske Budejovice | region: Jihocesky kraj | running_loans: 4 | loans_in_arrears: 2 | outstanding_principal_czk: 273004.0 | avg_account_balance_czk: 75348.98 | unemployed_clients: 0 | avg_salary_czk: 10045.0 | unemployment_rate: 1.7",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-4-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-4-4",
+      "display_name": "4",
+      "description": "Plzen-mesto | region: Plzensky kraj | running_loans: 3 | loans_in_arrears: 1 | outstanding_principal_czk: 318513.0 | avg_account_balance_czk: 95249.36 | unemployed_clients: 0 | avg_salary_czk: 10787.0 | unemployment_rate: 2.1",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-5-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-5-4",
+      "display_name": "5",
+      "description": "Olomouc | region: Olomoucky kraj | running_loans: 4 | loans_in_arrears: 1 | outstanding_principal_czk: 272846.0 | avg_account_balance_czk: 71728.41 | unemployed_clients: 0 | avg_salary_czk: 8944.0 | unemployment_rate: 4.2",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-1-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-1-4",
+      "display_name": "1",
+      "description": "Ostrava-mesto | region: north Moravia | running_loans: 12 | loans_in_arrears: 0 | outstanding_principal_czk: 769779.0 | avg_account_balance_czk: 84463.60 | unemployed_clients: 14 | avg_salary_czk: 10673.0 | unemployment_rate: 6.43",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-10-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-10-4",
+      "display_name": "10",
+      "description": "Liberec | region: Liberecky kraj | running_loans: 7 | loans_in_arrears: 0 | outstanding_principal_czk: 539147.0 | avg_account_balance_czk: 96928.78 | unemployed_clients: 0 | avg_salary_czk: 9198.0 | unemployment_rate: 4.0",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-12-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-12-4",
+      "display_name": "12",
+      "description": "Opava | region: Moravskoslezsky kraj | running_loans: 5 | loans_in_arrears: 0 | outstanding_principal_czk: 300986.0 | avg_account_balance_czk: 82305.21 | unemployed_clients: 0 | avg_salary_czk: 8902.0 | unemployment_rate: 4.7",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-7-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-7-4",
+      "display_name": "7",
+      "description": "Hradec Kralove | region: Kralovehradecky kraj | running_loans: 4 | loans_in_arrears: 0 | outstanding_principal_czk: 284946.0 | avg_account_balance_czk: 66140.88 | unemployed_clients: 0 | avg_salary_czk: 9425.0 | unemployment_rate: 2.5",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-11-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-11-4",
+      "display_name": "11",
+      "description": "Karvina | region: Moravskoslezsky kraj | running_loans: 3 | loans_in_arrears: 0 | outstanding_principal_czk: 234831.0 | avg_account_balance_czk: 78063.13 | unemployed_clients: 0 | avg_salary_czk: 10177.0 | unemployment_rate: 7.7",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-3-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-3-4",
+      "display_name": "3",
+      "description": "Brno-mesto | region: Jihomoravsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 230628.0 | avg_account_balance_czk: 95177.93 | unemployed_clients: 0 | avg_salary_czk: 9897.0 | unemployment_rate: 1.6",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-8-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-8-4",
+      "display_name": "8",
+      "description": "Pardubice | region: Pardubicky kraj | running_loans: 3 | loans_in_arrears: 0 | outstanding_principal_czk: 180093.0 | avg_account_balance_czk: 76215.70 | unemployed_clients: 0 | avg_salary_czk: 9538.0 | unemployment_rate: 2.8",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-2-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-2-4",
+      "display_name": "2",
+      "description": "Hl.m. Praha | region: Praha | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 80254.0 | avg_account_balance_czk: 74947.84 | unemployed_clients: 0 | avg_salary_czk: 12541.5 | unemployment_rate: 0.6",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "term-9-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-9-4",
+      "display_name": "9",
+      "description": "Zlin | region: Zlinsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 57538.0 | avg_account_balance_czk: 45603.32 | unemployed_clients: 0 | avg_salary_czk: 9624.0 | unemployment_rate: 2.3",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-10'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-10",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29"
+    },
+    {
+      "term_id": "district-risk-monthly",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/district-risk-monthly",
+      "display_name": "district_risk_monthly",
+      "description": "Month-end district-grain snapshot (`report_month = '2026-11'`, 12 rows per month).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "unemployed-clients-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/unemployed-clients-2",
+      "display_name": "unemployed_clients",
+      "description": "Count of clients in the district where `employment_code = 'N'`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "seasoned-loans-90d",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/seasoned-loans-90d",
+      "display_name": "seasoned_loans_90d",
+      "description": "Loans originated at least 90 days before the reporting date (`46` in `2026-11`).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "bad-loans-bd",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/bad-loans-bd",
+      "display_name": "bad_loans_bd",
+      "description": "Loans in status `'B'` or `'D'` (`3` in `2026-11`).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "seasoned-bad-loan-ratio-sblr-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/seasoned-bad-loan-ratio-sblr-5",
+      "display_name": "Seasoned Bad Loan Ratio (SBLR)",
+      "description": "`bad_loans_bd` (loans in status `'B'` or `'D'`) \u00f7 `seasoned_loans_90d` (loans originated \u2265 90 days prior to reporting date). For `2026-11`: `3 \u00f7 46 = 0.06521739130434782` (6.52%).",
+      "category": "Executive Metrics & Formulas (`2026-11`)",
+      "category_id": "executive-metrics-formulas-2026-11",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "net-deposit-inflow-ndi-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/net-deposit-inflow-ndi-3",
+      "display_name": "Net Deposit Inflow (NDI)",
+      "description": "`PRIJEM` credits (excluding loan disbursements and `UROK` interest) \u2212 `VYDAJ`/`VYBER` debits (excluding `UVER` installments). For `2026-11`: `0.0` CZK.",
+      "category": "Executive Metrics & Formulas (`2026-11`)",
+      "category_id": "executive-metrics-formulas-2026-11",
+      "kind": "metric_formula",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "b-d-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/b-d-5",
+      "display_name": "'B'`, `'D'",
+      "description": "Loan status in arrears / default (`loan`) | Counts in metric: Yes \u2014 SBLR numerator (`bad_loans_bd`)",
+      "category": "Status & Category Encodings",
+      "category_id": "status-category-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "n-7",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/n-7",
+      "display_name": "'N'",
+      "description": "Unemployed client (`employment_code`) | Counts in metric: Yes \u2014 `unemployed_clients`",
+      "category": "Status & Category Encodings",
+      "category_id": "status-category-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "prijem-6",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/prijem-6",
+      "display_name": "'PRIJEM'",
+      "description": "Credit transaction (`trans`) | Counts in metric: Yes \u2014 NDI positive leg",
+      "category": "Status & Category Encodings",
+      "category_id": "status-category-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "vydaj-vyber-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/vydaj-vyber-5",
+      "display_name": "'VYDAJ'`, `'VYBER'",
+      "description": "Debit/withdrawal transaction (`trans`) | Counts in metric: Yes \u2014 NDI negative leg",
+      "category": "Status & Category Encodings",
+      "category_id": "status-category-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "urok-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/urok-4",
+      "display_name": "'UROK'",
+      "description": "Interest credit | Counts in metric: No \u2014 excluded from NDI",
+      "category": "Status & Category Encodings",
+      "category_id": "status-category-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "uver-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/uver-5",
+      "display_name": "'UVER'",
+      "description": "Loan installment debit | Counts in metric: No \u2014 excluded from NDI",
+      "category": "Status & Category Encodings",
+      "category_id": "status-category-encodings",
+      "kind": "status_code",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-1-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-1-5",
+      "display_name": "1",
+      "description": "Ostrava-mesto | region: north Moravia | running_loans: 13 | loans_in_arrears: 0 | outstanding_principal_czk: 914252.0 | avg_account_balance_czk: 111168.96 | unemployed_clients: 7 | avg_salary_czk: 10673.0 | unemployment_rate: 13.21",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-2-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-2-5",
+      "display_name": "2",
+      "description": "Hl.m. Praha | region: Praha | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 74769.0 | avg_account_balance_czk: 88625.62 | unemployed_clients: 0 | avg_salary_czk: 12541.5 | unemployment_rate: 0.6",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-3-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-3-5",
+      "display_name": "3",
+      "description": "Brno-mesto | region: Jihomoravsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 223872.0 | avg_account_balance_czk: 118977.82 | unemployed_clients: 0 | avg_salary_czk: 9897.0 | unemployment_rate: 1.6",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-4-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-4-5",
+      "display_name": "4",
+      "description": "Plzen-mesto | region: Plzensky kraj | running_loans: 4 | loans_in_arrears: 1 | outstanding_principal_czk: 362354.0 | avg_account_balance_czk: 126978.98 | unemployed_clients: 0 | avg_salary_czk: 10787.0 | unemployment_rate: 2.1",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-5-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-5-5",
+      "display_name": "5",
+      "description": "Olomouc | region: Olomoucky kraj | running_loans: 4 | loans_in_arrears: 0 | outstanding_principal_czk: 262598.0 | avg_account_balance_czk: 96999.68 | unemployed_clients: 0 | avg_salary_czk: 8944.0 | unemployment_rate: 4.2",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-6-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-6-5",
+      "display_name": "6",
+      "description": "Ceske Budejovice | region: Jihocesky kraj | running_loans: 4 | loans_in_arrears: 2 | outstanding_principal_czk: 266227.0 | avg_account_balance_czk: 91077.57 | unemployed_clients: 0 | avg_salary_czk: 10045.0 | unemployment_rate: 1.7",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-7-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-7-5",
+      "display_name": "7",
+      "description": "Hradec Kralove | region: Kralovehradecky kraj | running_loans: 4 | loans_in_arrears: 0 | outstanding_principal_czk: 273393.0 | avg_account_balance_czk: 83408.73 | unemployed_clients: 0 | avg_salary_czk: 9425.0 | unemployment_rate: 2.5",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-8-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-8-5",
+      "display_name": "8",
+      "description": "Pardubice | region: Pardubicky kraj | running_loans: 4 | loans_in_arrears: 0 | outstanding_principal_czk: 201041.0 | avg_account_balance_czk: 100558.36 | unemployed_clients: 0 | avg_salary_czk: 9538.0 | unemployment_rate: 2.8",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-9-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-9-5",
+      "display_name": "9",
+      "description": "Zlin | region: Zlinsky kraj | running_loans: 2 | loans_in_arrears: 0 | outstanding_principal_czk: 54045.0 | avg_account_balance_czk: 63032.40 | unemployed_clients: 0 | avg_salary_czk: 9624.0 | unemployment_rate: 2.3",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-10-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-10-5",
+      "display_name": "10",
+      "description": "Liberec | region: Liberecky kraj | running_loans: 7 | loans_in_arrears: 0 | outstanding_principal_czk: 520423.0 | avg_account_balance_czk: 120177.53 | unemployed_clients: 0 | avg_salary_czk: 9198.0 | unemployment_rate: 4.0",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-11-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-11-5",
+      "display_name": "11",
+      "description": "Karvina | region: Moravskoslezsky kraj | running_loans: 3 | loans_in_arrears: 0 | outstanding_principal_czk: 226697.0 | avg_account_balance_czk: 96846.08 | unemployed_clients: 0 | avg_salary_czk: 10177.0 | unemployment_rate: 7.7",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    },
+    {
+      "term_id": "term-12-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/financial-assets-glossary/terms/term-12-5",
+      "display_name": "12",
+      "description": "Opava | region: Moravskoslezsky kraj | running_loans: 6 | loans_in_arrears: 0 | outstanding_principal_czk: 319497.0 | avg_account_balance_czk: 97308.93 | unemployed_clients: 0 | avg_salary_czk: 8902.0 | unemployment_rate: 4.7",
+      "category": "District Credit Risk Snapshot (`report_month = '2026-11'`)",
+      "category_id": "district-credit-risk-snapshot-report-month-2026-11",
+      "kind": "term",
+      "source_doc": "financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28"
+    }
+  ],
+  "total_search_entries": 173,
+  "entries": [
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-loans-in-arrears",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: Loans in Arrears",
+      "description": "[Terminology] Delinquent running contracts (`loan.status = 'D'`). (Source: financial_publishcorebankingcodebook_doc_core_banking_codebook)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-bad-loans",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: Bad Loans",
+      "description": "[Terminology] Non-performing or defaulted loans (`loan.status IN ('B', 'D')`). (Source: financial_publishcorebankingcodebook_doc_core_banking_codebook)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-ostrava-mesto",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: Ostrava-mesto",
+      "description": "[Terminology] Target `district` of the `2026-09-14 09:00:00` steelworks closure. (Source: financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-unemployed-clients",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: unemployed_clients",
+      "description": "[Terminology & Metrics] Clients in district with `employment_code = 'N'`. (Source: financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-term-2026-10-ndi",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: 2026-10 NDI",
+      "description": "[Terminology & Metrics] `0.0` CZK (`ndi_czk`). (Source: financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_10_29)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-z-2",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: Z",
+      "description": "[Encodings] Pre-closure `client` classification code (undecoded per policy). | Counts toward active payroll: Yes (Source: financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-salary-run",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: Salary Run",
+      "description": "[Terminology] Monthly batch posting `PRIJEM` credits in `trans`, funding subsequent `UVER` loan installment debits. (Source: financial_ostravaretrainingrehires_doc_ostrava_retraining_report)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-residual-balance",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: Residual balance",
+      "description": "[Terminology] Post-withdrawal `trans` balance floor of `0`\u2013`500` CZK on affected `account` rows. (Source: financial_ostravasteelworksclosure_doc_ostrava_closure_bulletin)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-urok",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: UROK",
+      "description": "[Terminology & Status Encodings] Interest credit (`trans.k_symbol`) | Analytical rule: Excluded from NDI inflows (Source: financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report)"
+    },
+    {
+      "name": "projects/synthcorp-sim/locations/us-central1/entryGroups/financial-assets/entries/term-unemployed-clients-2",
+      "entry_type": "projects/dataplex-types/locations/global/entryTypes/generic-resource",
+      "display_name": "Glossary Term: unemployed_clients",
+      "description": "[Terminology] Count of clients in the district where `employment_code = 'N'`. (Source: financial_publishexecutivecreditriskreport_doc_executive_credit_risk_report_2026_11_28)"
+    }
+  ]
+}

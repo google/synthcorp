@@ -1,0 +1,4126 @@
+{
+  "entry_group": "cafe-assets",
+  "project_id": "synthcorp-sim",
+  "location": "us-central1",
+  "parent": "projects/synthcorp-sim/locations/us-central1",
+  "total_search_entries": 189,
+  "catalog_changes_count": 58,
+  "tables": {
+    "__snapshot_receipt_lines_v1": {
+      "columns": [
+        "line_id",
+        "receipt_id",
+        "item_id",
+        "quantity",
+        "unit_price",
+        "discount_amount",
+        "line_total"
+      ],
+      "fields": [
+        {
+          "name": "line_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column line_id (INTEGER) in table __snapshot_receipt_lines_v1 | PRIMARY KEY"
+        },
+        {
+          "name": "receipt_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column receipt_id (INTEGER) in table __snapshot_receipt_lines_v1 | FK -> receipts.receipt_id"
+        },
+        {
+          "name": "item_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column item_id (INTEGER) in table __snapshot_receipt_lines_v1 | FK -> menu_items.item_id"
+        },
+        {
+          "name": "quantity",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column quantity (INTEGER) in table __snapshot_receipt_lines_v1"
+        },
+        {
+          "name": "unit_price",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column unit_price (REAL) in table __snapshot_receipt_lines_v1"
+        },
+        {
+          "name": "discount_amount",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column discount_amount (REAL) in table __snapshot_receipt_lines_v1"
+        },
+        {
+          "name": "line_total",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column line_total (REAL) in table __snapshot_receipt_lines_v1"
+        }
+      ],
+      "rows": 3071,
+      "foreign_keys": {
+        "item_id": "menu_items.item_id",
+        "receipt_id": "receipts.receipt_id"
+      },
+      "provenance": {
+        "event_id": "evt_05_launch_drink_customization",
+        "instruction_index": 132,
+        "op": "AlterSchema",
+        "sim_time": "2026-08-08T04:30:00"
+      }
+    },
+    "daily_sales_summary": {
+      "columns": [
+        "summary_id",
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "summary_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column summary_id (INTEGER) in table daily_sales_summary | PRIMARY KEY"
+        },
+        {
+          "name": "business_date",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column business_date (TEXT) in table daily_sales_summary"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column zrel_receipt_count (INTEGER) in table daily_sales_summary"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column zvoid_receipt_count (INTEGER) in table daily_sales_summary"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column gross_subtotal (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column loyalty_discounts (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column tax_total (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column total_sales (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column cash_sales (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column card_sales (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column mobile_pay_sales (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column net_pour_margin (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column dial_in_wastage_allowance (REAL) in table daily_sales_summary"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column shift_comp_ratio (REAL) in table daily_sales_summary"
+        }
+      ],
+      "rows": 14,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "employees": {
+      "columns": [
+        "employee_id",
+        "full_name",
+        "job_role",
+        "hourly_rate",
+        "hired_date"
+      ],
+      "fields": [
+        {
+          "name": "employee_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column employee_id (INTEGER) in table employees | PRIMARY KEY"
+        },
+        {
+          "name": "full_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column full_name (TEXT) in table employees"
+        },
+        {
+          "name": "job_role",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column job_role (TEXT) in table employees"
+        },
+        {
+          "name": "hourly_rate",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column hourly_rate (REAL) in table employees"
+        },
+        {
+          "name": "hired_date",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column hired_date (TEXT) in table employees"
+        }
+      ],
+      "rows": 8,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "loyalty_members": {
+      "columns": [
+        "member_id",
+        "full_name",
+        "email",
+        "enrolled_date",
+        "tier"
+      ],
+      "fields": [
+        {
+          "name": "member_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column member_id (INTEGER) in table loyalty_members | PRIMARY KEY"
+        },
+        {
+          "name": "full_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column full_name (TEXT) in table loyalty_members"
+        },
+        {
+          "name": "email",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column email (TEXT) in table loyalty_members"
+        },
+        {
+          "name": "enrolled_date",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column enrolled_date (TEXT) in table loyalty_members"
+        },
+        {
+          "name": "tier",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column tier (TEXT) in table loyalty_members"
+        }
+      ],
+      "rows": 100,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "menu_items": {
+      "columns": [
+        "item_id",
+        "menu_line",
+        "item_name",
+        "is_beverage",
+        "menu_price"
+      ],
+      "fields": [
+        {
+          "name": "item_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column item_id (INTEGER) in table menu_items | PRIMARY KEY"
+        },
+        {
+          "name": "menu_line",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column menu_line (TEXT) in table menu_items"
+        },
+        {
+          "name": "item_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column item_name (TEXT) in table menu_items"
+        },
+        {
+          "name": "is_beverage",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column is_beverage (INTEGER) in table menu_items"
+        },
+        {
+          "name": "menu_price",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column menu_price (REAL) in table menu_items"
+        }
+      ],
+      "rows": 16,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "receipt_lines": {
+      "columns": [
+        "line_id",
+        "receipt_id",
+        "item_id",
+        "quantity",
+        "unit_price",
+        "discount_amount",
+        "line_total",
+        "milk_choice"
+      ],
+      "fields": [
+        {
+          "name": "line_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column line_id (INTEGER) in table receipt_lines | PRIMARY KEY"
+        },
+        {
+          "name": "receipt_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column receipt_id (INTEGER) in table receipt_lines | FK -> receipts.receipt_id"
+        },
+        {
+          "name": "item_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column item_id (INTEGER) in table receipt_lines | FK -> menu_items.item_id"
+        },
+        {
+          "name": "quantity",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column quantity (INTEGER) in table receipt_lines"
+        },
+        {
+          "name": "unit_price",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column unit_price (REAL) in table receipt_lines"
+        },
+        {
+          "name": "discount_amount",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column discount_amount (REAL) in table receipt_lines"
+        },
+        {
+          "name": "line_total",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column line_total (REAL) in table receipt_lines"
+        },
+        {
+          "name": "milk_choice",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column milk_choice (TEXT) in table receipt_lines"
+        }
+      ],
+      "rows": 6332,
+      "foreign_keys": {
+        "item_id": "menu_items.item_id",
+        "receipt_id": "receipts.receipt_id"
+      },
+      "provenance": {
+        "event_id": "evt_05_launch_drink_customization",
+        "instruction_index": 132,
+        "op": "AlterSchema",
+        "sim_time": "2026-08-08T04:30:00"
+      }
+    },
+    "receipts": {
+      "columns": [
+        "receipt_id",
+        "register_id",
+        "member_id",
+        "business_date",
+        "receipt_ts",
+        "party_size",
+        "status_code",
+        "payment_method",
+        "subtotal",
+        "tax_amount",
+        "total_amount"
+      ],
+      "fields": [
+        {
+          "name": "receipt_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column receipt_id (INTEGER) in table receipts | PRIMARY KEY"
+        },
+        {
+          "name": "register_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column register_id (INTEGER) in table receipts | FK -> registers.register_id"
+        },
+        {
+          "name": "member_id",
+          "dataType": "INTEGER",
+          "mode": "NULLABLE",
+          "description": "Column member_id (INTEGER) in table receipts | FK -> loyalty_members.member_id"
+        },
+        {
+          "name": "business_date",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column business_date (TEXT) in table receipts"
+        },
+        {
+          "name": "receipt_ts",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column receipt_ts (TEXT) in table receipts"
+        },
+        {
+          "name": "party_size",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column party_size (INTEGER) in table receipts"
+        },
+        {
+          "name": "status_code",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column status_code (TEXT) in table receipts"
+        },
+        {
+          "name": "payment_method",
+          "dataType": "TEXT",
+          "mode": "NULLABLE",
+          "description": "Column payment_method (TEXT) in table receipts"
+        },
+        {
+          "name": "subtotal",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column subtotal (REAL) in table receipts"
+        },
+        {
+          "name": "tax_amount",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column tax_amount (REAL) in table receipts"
+        },
+        {
+          "name": "total_amount",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column total_amount (REAL) in table receipts"
+        }
+      ],
+      "rows": 3077,
+      "foreign_keys": {
+        "member_id": "loyalty_members.member_id",
+        "register_id": "registers.register_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "register_reconciliations": {
+      "columns": [
+        "recon_id",
+        "register_id",
+        "business_date",
+        "cash_expected",
+        "cash_counted",
+        "over_short"
+      ],
+      "fields": [
+        {
+          "name": "recon_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column recon_id (INTEGER) in table register_reconciliations | PRIMARY KEY"
+        },
+        {
+          "name": "register_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column register_id (INTEGER) in table register_reconciliations | FK -> registers.register_id"
+        },
+        {
+          "name": "business_date",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column business_date (TEXT) in table register_reconciliations"
+        },
+        {
+          "name": "cash_expected",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column cash_expected (REAL) in table register_reconciliations"
+        },
+        {
+          "name": "cash_counted",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column cash_counted (REAL) in table register_reconciliations"
+        },
+        {
+          "name": "over_short",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column over_short (REAL) in table register_reconciliations"
+        }
+      ],
+      "rows": 28,
+      "foreign_keys": {
+        "register_id": "registers.register_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "registers": {
+      "columns": [
+        "register_id",
+        "register_code",
+        "location"
+      ],
+      "fields": [
+        {
+          "name": "register_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column register_id (INTEGER) in table registers | PRIMARY KEY"
+        },
+        {
+          "name": "register_code",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column register_code (TEXT) in table registers"
+        },
+        {
+          "name": "location",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column location (TEXT) in table registers"
+        }
+      ],
+      "rows": 2,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "shift_assignments": {
+      "columns": [
+        "shift_id",
+        "employee_id",
+        "register_id",
+        "business_date",
+        "shift_name",
+        "shift_start",
+        "shift_end",
+        "scheduled_hours"
+      ],
+      "fields": [
+        {
+          "name": "shift_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column shift_id (INTEGER) in table shift_assignments | PRIMARY KEY"
+        },
+        {
+          "name": "employee_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column employee_id (INTEGER) in table shift_assignments | FK -> employees.employee_id"
+        },
+        {
+          "name": "register_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column register_id (INTEGER) in table shift_assignments | FK -> registers.register_id"
+        },
+        {
+          "name": "business_date",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column business_date (TEXT) in table shift_assignments"
+        },
+        {
+          "name": "shift_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column shift_name (TEXT) in table shift_assignments"
+        },
+        {
+          "name": "shift_start",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column shift_start (TEXT) in table shift_assignments"
+        },
+        {
+          "name": "shift_end",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column shift_end (TEXT) in table shift_assignments"
+        },
+        {
+          "name": "scheduled_hours",
+          "dataType": "REAL",
+          "mode": "REQUIRED",
+          "description": "Column scheduled_hours (REAL) in table shift_assignments"
+        }
+      ],
+      "rows": 56,
+      "foreign_keys": {
+        "register_id": "registers.register_id",
+        "employee_id": "employees.employee_id"
+      },
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "suppliers": {
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "category",
+        "contact_name",
+        "payment_terms_days"
+      ],
+      "fields": [
+        {
+          "name": "supplier_id",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column supplier_id (INTEGER) in table suppliers | PRIMARY KEY"
+        },
+        {
+          "name": "supplier_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column supplier_name (TEXT) in table suppliers"
+        },
+        {
+          "name": "category",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column category (TEXT) in table suppliers"
+        },
+        {
+          "name": "contact_name",
+          "dataType": "TEXT",
+          "mode": "REQUIRED",
+          "description": "Column contact_name (TEXT) in table suppliers"
+        },
+        {
+          "name": "payment_terms_days",
+          "dataType": "INTEGER",
+          "mode": "REQUIRED",
+          "description": "Column payment_terms_days (INTEGER) in table suppliers"
+        }
+      ],
+      "rows": 3,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_01_found_cafe",
+        "instruction_index": 0,
+        "op": "CreateSchema",
+        "sim_time": "2026-08-01T03:30:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_01": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_01"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 32,
+        "op": "Query",
+        "sim_time": "2026-08-01T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_02": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_02"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 47,
+        "op": "Query",
+        "sim_time": "2026-08-02T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_03": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_03"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 64,
+        "op": "Query",
+        "sim_time": "2026-08-03T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_04": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_04"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 79,
+        "op": "Query",
+        "sim_time": "2026-08-04T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_05": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_05"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 96,
+        "op": "Query",
+        "sim_time": "2026-08-05T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_06": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_06"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 111,
+        "op": "Query",
+        "sim_time": "2026-08-06T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_07": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_07"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 126,
+        "op": "Query",
+        "sim_time": "2026-08-07T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_08": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_08"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 152,
+        "op": "Query",
+        "sim_time": "2026-08-08T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_09": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_09"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 172,
+        "op": "Query",
+        "sim_time": "2026-08-09T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_10": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_10"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 193,
+        "op": "Query",
+        "sim_time": "2026-08-10T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_11": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_11"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 213,
+        "op": "Query",
+        "sim_time": "2026-08-11T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_12": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_12"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 233,
+        "op": "Query",
+        "sim_time": "2026-08-12T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_13": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_13"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 253,
+        "op": "Query",
+        "sim_time": "2026-08-13T15:00:00"
+      }
+    },
+    "view_daily_sales_summary_calc_2026_08_14": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "fields": [
+        {
+          "name": "business_date",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column business_date (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "zrel_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zrel_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "zvoid_receipt_count",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column zvoid_receipt_count (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "gross_subtotal",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column gross_subtotal (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "loyalty_discounts",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column loyalty_discounts (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "tax_total",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column tax_total (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "total_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column total_sales (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "cash_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column cash_sales (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "card_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column card_sales (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "mobile_pay_sales",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column mobile_pay_sales (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "net_pour_margin",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column net_pour_margin (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "dial_in_wastage_allowance",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column dial_in_wastage_allowance (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        },
+        {
+          "name": "shift_comp_ratio",
+          "dataType": "STRING",
+          "mode": "NULLABLE",
+          "description": "Column shift_comp_ratio (STRING) in table view_daily_sales_summary_calc_2026_08_14"
+        }
+      ],
+      "rows": 1,
+      "foreign_keys": {},
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 273,
+        "op": "Query",
+        "sim_time": "2026-08-14T15:00:00"
+      }
+    }
+  },
+  "views": {
+    "view_biweekly_payroll_run": {
+      "columns": [
+        "employee_id",
+        "full_name",
+        "job_role",
+        "hourly_rate",
+        "shifts_scheduled",
+        "hours",
+        "gross_pay",
+        "deductions",
+        "net_pay"
+      ],
+      "sql": "SELECT e.employee_id, e.full_name, e.job_role, e.hourly_rate, COUNT(s.shift_id) AS shifts_scheduled, COALESCE(SUM(s.scheduled_hours), 80.0) AS hours, ROUND(COALESCE(SUM(s.scheduled_hours), 80.0) * e.hourly_rate, 2) AS gross_pay, ROUND(ROUND(COALESCE(SUM(s.scheduled_hours), 80.0) * e.hourly_rate, 2) * 0.18, 2) AS deductions, ROUND(ROUND(COALESCE(SUM(s.scheduled_hours), 80.0) * e.hourly_rate, 2) - ROUND(ROUND(COALESCE(SUM(s.scheduled_hours), 80.0) * e.hourly_rate, 2) * 0.18, 2), 2) AS net_pay FROM employees e LEFT JOIN shift_assignments s ON e.employee_id = s.employee_id AND s.business_date BETWEEN '2026-08-01' AND '2026-08-14' GROUP BY e.employee_id, e.full_name, e.job_role, e.hourly_rate ORDER BY e.employee_id;",
+      "provenance": {
+        "event_id": "evt_13_run_payroll",
+        "instruction_index": 278,
+        "op": "Query",
+        "sim_time": "2026-08-14T17:00:00"
+      },
+      "update_count": 1
+    },
+    "view_daily_sales_summary_calc": {
+      "columns": [
+        "business_date",
+        "zrel_receipt_count",
+        "zvoid_receipt_count",
+        "gross_subtotal",
+        "loyalty_discounts",
+        "tax_total",
+        "total_sales",
+        "cash_sales",
+        "card_sales",
+        "mobile_pay_sales",
+        "net_pour_margin",
+        "dial_in_wastage_allowance",
+        "shift_comp_ratio"
+      ],
+      "sql": "SELECT * FROM \"view_daily_sales_summary_calc_2026_08_14\"",
+      "provenance": {
+        "event_id": "evt_08_refresh_daily_sales_summary",
+        "instruction_index": 273,
+        "op": "Query",
+        "sim_time": "2026-08-14T15:00:00"
+      },
+      "update_count": 14
+    },
+    "view_day5_opening_shift_staff": {
+      "columns": [
+        "shift_id",
+        "business_date",
+        "shift_name",
+        "shift_start",
+        "shift_end",
+        "register_id",
+        "employee_id",
+        "full_name",
+        "job_role",
+        "hourly_rate"
+      ],
+      "sql": "SELECT s.shift_id, s.business_date, s.shift_name, s.shift_start, s.shift_end, s.register_id, e.employee_id, e.full_name, e.job_role, e.hourly_rate FROM shift_assignments s JOIN employees e ON s.employee_id = e.employee_id WHERE s.business_date = '2026-08-05' ORDER BY s.shift_start ASC, e.hourly_rate DESC;",
+      "provenance": {
+        "event_id": "evt_10_espresso_breakdown",
+        "instruction_index": 92,
+        "op": "Query",
+        "sim_time": "2026-08-05T08:00:00"
+      },
+      "update_count": 1
+    },
+    "view_roast_and_cupping_batch": {
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "category",
+        "contact_name",
+        "payment_terms_days",
+        "green_kg_in",
+        "roast_weight_loss_ratio",
+        "roasted_kg_out",
+        "roast_yield_pct",
+        "cupping_score"
+      ],
+      "sql": "SELECT supplier_id, supplier_name, category, contact_name, payment_terms_days, ROUND(CAST(11.69725880594801 AS REAL), 2) AS green_kg_in, CAST(0.15 AS REAL) AS roast_weight_loss_ratio, ROUND(CAST(11.69725880594801 AS REAL) * (1.0 - CAST(0.15 AS REAL)), 2) AS roasted_kg_out, ROUND((1.0 - CAST(0.15 AS REAL)) * 100.0, 1) AS roast_yield_pct, ROUND(CAST(85.3084959256969 AS REAL), 1) AS cupping_score FROM suppliers ORDER BY CASE WHEN LOWER(category) LIKE '%green%' OR LOWER(category) LIKE '%coffee%' OR LOWER(category) LIKE '%bean%' THEN 0 ELSE 1 END, supplier_id;",
+      "provenance": {
+        "event_id": "evt_09_roast_and_cup",
+        "instruction_index": 60,
+        "op": "Query",
+        "sim_time": "2026-08-03T11:00:00"
+      },
+      "update_count": 1
+    },
+    "view_weekly_register_recon_2026_08_07": {
+      "columns": [
+        "register_id",
+        "register_code",
+        "location",
+        "recon_days",
+        "weekly_cash_expected",
+        "weekly_cash_counted",
+        "weekly_over_short"
+      ],
+      "sql": "SELECT r.register_id, r.register_code, r.location, COUNT(rr.recon_id) AS recon_days, ROUND(SUM(rr.cash_expected), 2) AS weekly_cash_expected, ROUND(SUM(rr.cash_counted), 2) AS weekly_cash_counted, ROUND(SUM(rr.over_short), 2) AS weekly_over_short FROM register_reconciliations rr JOIN registers r ON r.register_id = rr.register_id WHERE rr.business_date BETWEEN date(substr('2026-08-07 16:00:00', 1, 10), '-6 days') AND substr('2026-08-07 16:00:00', 1, 10) GROUP BY r.register_id, r.register_code, r.location ORDER BY r.register_id;",
+      "provenance": {
+        "event_id": "evt_11_close_week",
+        "instruction_index": 129,
+        "op": "Query",
+        "sim_time": "2026-08-07T16:00:00"
+      },
+      "update_count": 1
+    },
+    "view_weekly_register_recon_2026_08_14": {
+      "columns": [
+        "register_id",
+        "register_code",
+        "location",
+        "recon_days",
+        "weekly_cash_expected",
+        "weekly_cash_counted",
+        "weekly_over_short"
+      ],
+      "sql": "SELECT r.register_id, r.register_code, r.location, COUNT(rr.recon_id) AS recon_days, ROUND(SUM(rr.cash_expected), 2) AS weekly_cash_expected, ROUND(SUM(rr.cash_counted), 2) AS weekly_cash_counted, ROUND(SUM(rr.over_short), 2) AS weekly_over_short FROM register_reconciliations rr JOIN registers r ON r.register_id = rr.register_id WHERE rr.business_date BETWEEN date(substr('2026-08-14 16:00:00', 1, 10), '-6 days') AND substr('2026-08-14 16:00:00', 1, 10) GROUP BY r.register_id, r.register_code, r.location ORDER BY r.register_id;",
+      "provenance": {
+        "event_id": "evt_11_close_week",
+        "instruction_index": 276,
+        "op": "Query",
+        "sim_time": "2026-08-14T16:00:00"
+      },
+      "update_count": 1
+    },
+    "view_weekly_sales_summary_2026_08_07": {
+      "columns": [
+        "week_start_date",
+        "week_end_date",
+        "days_in_week",
+        "weekly_zrel_receipt_count",
+        "weekly_zvoid_receipt_count",
+        "weekly_gross_subtotal",
+        "weekly_loyalty_discounts",
+        "weekly_tax_total",
+        "weekly_total_sales",
+        "weekly_cash_sales",
+        "weekly_card_sales",
+        "weekly_mobile_pay_sales",
+        "weekly_net_pour_margin_total",
+        "avg_daily_net_pour_margin",
+        "weekly_dial_in_wastage_allowance",
+        "avg_daily_dial_in_wastage_allowance",
+        "avg_shift_comp_ratio"
+      ],
+      "sql": "SELECT MIN(business_date) AS week_start_date, MAX(business_date) AS week_end_date, COUNT(*) AS days_in_week, SUM(zrel_receipt_count) AS weekly_zrel_receipt_count, SUM(zvoid_receipt_count) AS weekly_zvoid_receipt_count, ROUND(SUM(gross_subtotal), 2) AS weekly_gross_subtotal, ROUND(SUM(loyalty_discounts), 2) AS weekly_loyalty_discounts, ROUND(SUM(tax_total), 2) AS weekly_tax_total, ROUND(SUM(total_sales), 2) AS weekly_total_sales, ROUND(SUM(cash_sales), 2) AS weekly_cash_sales, ROUND(SUM(card_sales), 2) AS weekly_card_sales, ROUND(SUM(mobile_pay_sales), 2) AS weekly_mobile_pay_sales, ROUND(SUM(net_pour_margin), 2) AS weekly_net_pour_margin_total, ROUND(AVG(net_pour_margin), 2) AS avg_daily_net_pour_margin, ROUND(SUM(dial_in_wastage_allowance), 2) AS weekly_dial_in_wastage_allowance, ROUND(AVG(dial_in_wastage_allowance), 2) AS avg_daily_dial_in_wastage_allowance, ROUND(AVG(shift_comp_ratio), 4) AS avg_shift_comp_ratio FROM daily_sales_summary WHERE business_date BETWEEN date(substr('2026-08-07 16:00:00', 1, 10), '-6 days') AND substr('2026-08-07 16:00:00', 1, 10);",
+      "provenance": {
+        "event_id": "evt_11_close_week",
+        "instruction_index": 128,
+        "op": "Query",
+        "sim_time": "2026-08-07T16:00:00"
+      },
+      "update_count": 1
+    },
+    "view_weekly_sales_summary_2026_08_14": {
+      "columns": [
+        "week_start_date",
+        "week_end_date",
+        "days_in_week",
+        "weekly_zrel_receipt_count",
+        "weekly_zvoid_receipt_count",
+        "weekly_gross_subtotal",
+        "weekly_loyalty_discounts",
+        "weekly_tax_total",
+        "weekly_total_sales",
+        "weekly_cash_sales",
+        "weekly_card_sales",
+        "weekly_mobile_pay_sales",
+        "weekly_net_pour_margin_total",
+        "avg_daily_net_pour_margin",
+        "weekly_dial_in_wastage_allowance",
+        "avg_daily_dial_in_wastage_allowance",
+        "avg_shift_comp_ratio"
+      ],
+      "sql": "SELECT MIN(business_date) AS week_start_date, MAX(business_date) AS week_end_date, COUNT(*) AS days_in_week, SUM(zrel_receipt_count) AS weekly_zrel_receipt_count, SUM(zvoid_receipt_count) AS weekly_zvoid_receipt_count, ROUND(SUM(gross_subtotal), 2) AS weekly_gross_subtotal, ROUND(SUM(loyalty_discounts), 2) AS weekly_loyalty_discounts, ROUND(SUM(tax_total), 2) AS weekly_tax_total, ROUND(SUM(total_sales), 2) AS weekly_total_sales, ROUND(SUM(cash_sales), 2) AS weekly_cash_sales, ROUND(SUM(card_sales), 2) AS weekly_card_sales, ROUND(SUM(mobile_pay_sales), 2) AS weekly_mobile_pay_sales, ROUND(SUM(net_pour_margin), 2) AS weekly_net_pour_margin_total, ROUND(AVG(net_pour_margin), 2) AS avg_daily_net_pour_margin, ROUND(SUM(dial_in_wastage_allowance), 2) AS weekly_dial_in_wastage_allowance, ROUND(AVG(dial_in_wastage_allowance), 2) AS avg_daily_dial_in_wastage_allowance, ROUND(AVG(shift_comp_ratio), 4) AS avg_shift_comp_ratio FROM daily_sales_summary WHERE business_date BETWEEN date(substr('2026-08-14 16:00:00', 1, 10), '-6 days') AND substr('2026-08-14 16:00:00', 1, 10);",
+      "provenance": {
+        "event_id": "evt_11_close_week",
+        "instruction_index": 275,
+        "op": "Query",
+        "sim_time": "2026-08-14T16:00:00"
+      },
+      "update_count": 1
+    }
+  },
+  "documents": [
+    "cafe_countyhealthinspection_doc_cafe_health_inspection_report",
+    "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report",
+    "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo",
+    "cafe_launchdrinkcustomization_transcript_drink_customization_launch",
+    "cafe_publishfoundinglibrary_doc_cafe_business_glossary",
+    "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy",
+    "cafe_publishfoundinglibrary_doc_cafe_founding_charter",
+    "cafe_publishweeklyoperationsreview_doc_weekly_operations_review",
+    "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes",
+    "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+  ],
+  "document_entries": [
+    {
+      "doc_id": "cafe_countyhealthinspection_doc_cafe_health_inspection_report",
+      "entry_id": "cafe-countyhealthinspection-doc-cafe-health-inspection-report",
+      "title": "County Health Department \u2014 Routine Food Safety Inspection Report (`doc_cafe_health_inspection_report.md`)",
+      "summary": "# County Health Department \u2014 Routine Food Safety Inspection Report (`doc_cafe_health_inspection_report.md`) Inspection conducted on Day 10 (`2026-08-10`, during Week 2; simulation timestamp `2026-08-10 11:00:00`). Overall score: **94 / 100 (Grade A)** across 3 minor findings totaling 6 deducted points. ## 1. Terminology | Term | Definition | | --- | --- | | Routine Food Safety Inspection | Offi...",
+      "provenance": {
+        "event_id": "evt_12_health_inspection",
+        "instruction_index": 190,
+        "op": "GenDocument",
+        "sim_time": "2026-08-10T11:00:00"
+      }
+    },
+    {
+      "doc_id": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report",
+      "entry_id": "cafe-espressomachinebreakdown-doc-cafe-espresso-machine-incide",
+      "title": "Day 5 (2026-08-05) Equipment Breakdown & Maintenance Incident Report",
+      "summary": "# Day 5 (2026-08-05) Equipment Breakdown & Maintenance Incident Report Official record of the primary espresso machine failure during the morning rush on `business_date = '2026-08-05'` (simulation state as of `2026-08-05 08:00:00`: 1,090 `receipts`, 2,187 `receipt_lines`, 56 `shift_assignments`, 8 `employees`). ## 1. Incident Terminology & Specifications | Term | Definition | | --- | --- | | Pr...",
+      "provenance": {
+        "event_id": "evt_10_espresso_breakdown",
+        "instruction_index": 93,
+        "op": "GenDocument",
+        "sim_time": "2026-08-05T08:00:00"
+      }
+    },
+    {
+      "doc_id": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo",
+      "entry_id": "cafe-launchdrinkcustomization-doc-cafe-drink-customization-lau",
+      "title": "Cafe Drink Customization Launch Memo (`doc_cafe_drink_customization_launch_memo.md`)",
+      "summary": "# Cafe Drink Customization Launch Memo (`doc_cafe_drink_customization_launch_memo.md`) Effective Day 8 (`2026-08-08` at `04:30:00`, prior to opening). Pre-launch baseline (`2026-08-01` through `2026-08-07`): 1,514 `receipts` ($13,637.65 gross, $9.01 avg), 3,071 `receipt_lines` ($13,949.00 gross, $4.54 avg), 16 `menu_items`, and 100 `loyalty_members`. ## 1. Terminology | Term | Definition | | --...",
+      "provenance": {
+        "event_id": "evt_05_launch_drink_customization",
+        "instruction_index": 133,
+        "op": "GenDocument",
+        "sim_time": "2026-08-08T04:30:00"
+      }
+    },
+    {
+      "doc_id": "cafe_launchdrinkcustomization_transcript_drink_customization_launch",
+      "entry_id": "cafe-launchdrinkcustomization-transcript-drink-customization-l",
+      "title": "cafe_launchdrinkcustomization_transcript_drink_customization_launch",
+      "summary": "**Cafe General Manager:** Good afternoon, everyone. We are here to finalize our Day 8 launch tomorrow, August 8, 2026, for beverage milk customizations. We are introducing 'regular', 'oat', and 'soy' options. From a revenue and margin standpoint, we need to lock down how the $0.70 upcharge for oat and soy interacts with our loyalty program, and ensure the POS database update is ready before we ...",
+      "provenance": {
+        "event_id": "evt_05_launch_drink_customization",
+        "instruction_index": 131,
+        "op": "HoldConversation",
+        "sim_time": "2026-08-08T04:30:00"
+      }
+    },
+    {
+      "doc_id": "cafe_publishfoundinglibrary_doc_cafe_business_glossary",
+      "entry_id": "cafe-publishfoundinglibrary-doc-cafe-business-glossary",
+      "title": "Operations Glossary and Executive KPI Handbook",
+      "summary": "# Operations Glossary and Executive KPI Handbook Baseline database state at `2026-08-01 04:30:00`: 2 `registers`, 16 `menu_items` (total menu price $74.50, average $4.66), 100 `loyalty_members` (`2026-08-01`), 8 `employees` (`2026-08-01`), 3 `suppliers`, and 56 `shift_assignments` (`2026-08-01` to `2026-08-14`). `receipts`, `receipt_lines`, `register_reconciliations`, and `daily_sales_summary` ...",
+      "provenance": {
+        "event_id": "evt_02_publish_founding_library",
+        "instruction_index": 17,
+        "op": "GenDocument",
+        "sim_time": "2026-08-01T04:30:00"
+      }
+    },
+    {
+      "doc_id": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy",
+      "entry_id": "cafe-publishfoundinglibrary-doc-cafe-cash-handling-and-void-po",
+      "title": "Cash Handling, Void Protocol, and Register Reconciliation Policy",
+      "summary": "# Cash Handling, Void Protocol, and Register Reconciliation Policy ## 1. Terminology | Term | Definition | | --- | --- | | Settled Receipt | A row in `receipts` where `status_code = 'ZREL'` and `payment_method` is populated. | | Counter Cancellation | An order cancelled at the counter before tendering payment, marked `status_code = 'ZVOID'` with `payment_method` as `NULL`. | | Daily Closing | T...",
+      "provenance": {
+        "event_id": "evt_02_publish_founding_library",
+        "instruction_index": 18,
+        "op": "GenDocument",
+        "sim_time": "2026-08-01T04:30:00"
+      }
+    },
+    {
+      "doc_id": "cafe_publishfoundinglibrary_doc_cafe_founding_charter",
+      "entry_id": "cafe-publishfoundinglibrary-doc-cafe-founding-charter",
+      "title": "Specialty Cafe \u2014 Founding Charter (Day 1)",
+      "summary": "# Specialty Cafe \u2014 Founding Charter (Day 1) Established 2026-08-01 (snapshot 2026-08-01 04:30:00). Operating hours: 6:00 AM to 2:00 PM daily. Baseline state: 2 `registers`, 16 `menu_items`, 100 `loyalty_members`, 8 `employees`, 3 `suppliers`, and 56 `shift_assignments`. ## 1. Terminology | Term | Definition | | --- | --- | | Founding Member | One of the 100 initial records in `loyalty_members` ...",
+      "provenance": {
+        "event_id": "evt_02_publish_founding_library",
+        "instruction_index": 16,
+        "op": "GenDocument",
+        "sim_time": "2026-08-01T04:30:00"
+      }
+    },
+    {
+      "doc_id": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review",
+      "entry_id": "cafe-publishweeklyoperationsreview-doc-weekly-operations-revie",
+      "title": "Cafe Weekly Operations Review \u2014 Week 1 (2026-08-01 to 2026-08-07)",
+      "summary": "# Cafe Weekly Operations Review \u2014 Week 1 (2026-08-01 to 2026-08-07) Published at `2026-08-07 16:00:00` (`doc_cafe_weekly_operations_review_week_1.md`, 7 days). Total database volume: 1,514 `receipts` ($13,637.65 gross), 3,071 `receipt_lines` ($13,949.00 gross), 7 `daily_sales_summary` rows, 14 `register_reconciliations`, 16 `menu_items`, 100 `loyalty_members`, 8 `employees`, 3 `suppliers`, and ...",
+      "provenance": {}
+    },
+    {
+      "doc_id": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes",
+      "entry_id": "cafe-roastandcuphouseespresso-doc-cafe-roast-and-cupping-notes",
+      "title": "Day 3 (2026-08-03) House Espresso Roast & Cupping Reference",
+      "summary": "# Day 3 (2026-08-03) House Espresso Roast & Cupping Reference Session timestamp: 2026-08-03 11:00:00. Green coffee sourced from `Highland Green Coffee Importers` (`supplier_id = 1`, contact `Tessa Lin`, `payment_terms_days = 14`). ## 1. Terminology | Term | Definition | | --- | --- | | `green_kg_in` | Unroasted coffee batch charge weight in kilograms prior to roasting. | | `roast_weight_loss_ra...",
+      "provenance": {
+        "event_id": "evt_09_roast_and_cup",
+        "instruction_index": 61,
+        "op": "GenDocument",
+        "sim_time": "2026-08-03T11:00:00"
+      }
+    },
+    {
+      "doc_id": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary",
+      "entry_id": "cafe-runbiweeklypayroll-doc-cafe-payroll-run-summary",
+      "title": "Cafe Payroll Run Summary \u2014 2026-08-01 to 2026-08-14",
+      "summary": "# Cafe Payroll Run Summary \u2014 2026-08-01 to 2026-08-14 Biweekly pay period 2026-08-01 through 2026-08-14, executed on 2026-08-14 at 17:00:00 across 8 `employees` and 56 `shift_assignments`. ## 1. Terminology | Term | Definition | | --- | --- | | `salaried_manager_hours` | Fixed 80.0 hours per biweekly period assigned to the `store manager` role, which works no counter shifts. | | `deduction_rate...",
+      "provenance": {
+        "event_id": "evt_13_run_payroll",
+        "instruction_index": 279,
+        "op": "GenDocument",
+        "sim_time": "2026-08-14T17:00:00"
+      }
+    }
+  ],
+  "glossaries": [
+    {
+      "glossary_id": "cafe-assets-glossary",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary",
+      "display_name": "Roast & Ritual Cafe - Compact 10-Table Counter Estate with Drink Customization (schema drift) Business Glossary",
+      "description": "Canonical business glossary, KPI formulas, status encodings, and reporting caveats for Roast & Ritual Cafe - Compact 10-Table Counter Estate with Drink Customization (schema drift)."
+    }
+  ],
+  "glossary_categories": [
+    {
+      "category_id": "terminology",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/terminology",
+      "display_name": "Terminology",
+      "description": "Glossary category for Terminology."
+    },
+    {
+      "category_id": "inspection-scoring-thresholds",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/inspection-scoring-thresholds",
+      "display_name": "Inspection Scoring & Thresholds",
+      "description": "Glossary category for Inspection Scoring & Thresholds."
+    },
+    {
+      "category_id": "inspection-findings-corrective-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/inspection-findings-corrective-encodings",
+      "display_name": "Inspection Findings & Corrective Encodings",
+      "description": "Glossary category for Inspection Findings & Corrective Encodings."
+    },
+    {
+      "category_id": "reporting-caveats",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/reporting-caveats",
+      "display_name": "Reporting Caveats",
+      "description": "Glossary category for Reporting Caveats."
+    },
+    {
+      "category_id": "incident-terminology-specifications",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/incident-terminology-specifications",
+      "display_name": "Incident Terminology & Specifications",
+      "description": "Glossary category for Incident Terminology & Specifications."
+    },
+    {
+      "category_id": "shift-financial-metrics",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/shift-financial-metrics",
+      "display_name": "Shift & Financial Metrics",
+      "description": "Glossary category for Shift & Financial Metrics."
+    },
+    {
+      "category_id": "day-5-shift-roster-encodings-2026-08-05",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/day-5-shift-roster-encodings-2026-08-05",
+      "display_name": "Day 5 Shift Roster Encodings (`2026-08-05`)",
+      "description": "Glossary category for Day 5 Shift Roster Encodings (`2026-08-05`)."
+    },
+    {
+      "category_id": "pricing-discount-formulas",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/pricing-discount-formulas",
+      "display_name": "Pricing & Discount Formulas",
+      "description": "Glossary category for Pricing & Discount Formulas."
+    },
+    {
+      "category_id": "milk-choice-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/milk-choice-encodings",
+      "display_name": "Milk Choice Encodings",
+      "description": "Glossary category for Milk Choice Encodings."
+    },
+    {
+      "category_id": "executive-kpis-daily-sales-summary",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/executive-kpis-daily-sales-summary",
+      "display_name": "Executive KPIs (`daily_sales_summary`)",
+      "description": "Glossary category for Executive KPIs (`daily_sales_summary`)."
+    },
+    {
+      "category_id": "receipt-status-encodings-receipts-status-code",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/receipt-status-encodings-receipts-status-code",
+      "display_name": "Receipt Status Encodings (`receipts.status_code`)",
+      "description": "Glossary category for Receipt Status Encodings (`receipts.status_code`)."
+    },
+    {
+      "category_id": "metrics-formulas",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/metrics-formulas",
+      "display_name": "Metrics & Formulas",
+      "description": "Glossary category for Metrics & Formulas."
+    },
+    {
+      "category_id": "status-payment-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/status-payment-encodings",
+      "display_name": "Status & Payment Encodings",
+      "description": "Glossary category for Status & Payment Encodings."
+    },
+    {
+      "category_id": "operational-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/operational-encodings",
+      "display_name": "Operational Encodings",
+      "description": "Glossary category for Operational Encodings."
+    },
+    {
+      "category_id": "terminology-kpis",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/terminology-kpis",
+      "display_name": "Terminology & KPIs",
+      "description": "Glossary category for Terminology & KPIs."
+    },
+    {
+      "category_id": "weekly-sales-metric-formulas",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/weekly-sales-metric-formulas",
+      "display_name": "Weekly Sales & Metric Formulas",
+      "description": "Glossary category for Weekly Sales & Metric Formulas."
+    },
+    {
+      "category_id": "receipt-status-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/receipt-status-encodings",
+      "display_name": "Receipt Status Encodings",
+      "description": "Glossary category for Receipt Status Encodings."
+    },
+    {
+      "category_id": "register-reconciliations-7-days",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/register-reconciliations-7-days",
+      "display_name": "Register Reconciliations (7 Days)",
+      "description": "Glossary category for Register Reconciliations (7 Days)."
+    },
+    {
+      "category_id": "week-2-metrics-kpis-2026-08-08-2026-08-14",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/week-2-metrics-kpis-2026-08-08-2026-08-14",
+      "display_name": "Week 2 Metrics & KPIs (2026-08-08 .. 2026-08-14)",
+      "description": "Glossary category for Week 2 Metrics & KPIs (2026-08-08 .. 2026-08-14)."
+    },
+    {
+      "category_id": "receipt-status-register-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/receipt-status-register-encodings",
+      "display_name": "Receipt Status & Register Encodings",
+      "description": "Glossary category for Receipt Status & Register Encodings."
+    },
+    {
+      "category_id": "batch-metrics-formulas",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/batch-metrics-formulas",
+      "display_name": "Batch Metrics & Formulas",
+      "description": "Glossary category for Batch Metrics & Formulas."
+    },
+    {
+      "category_id": "supplier-category-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/supplier-category-encodings",
+      "display_name": "Supplier Category Encodings",
+      "description": "Glossary category for Supplier Category Encodings."
+    },
+    {
+      "category_id": "payroll-formulas",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/payroll-formulas",
+      "display_name": "Payroll Formulas",
+      "description": "Glossary category for Payroll Formulas."
+    },
+    {
+      "category_id": "job-role-encodings",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/job-role-encodings",
+      "display_name": "Job Role Encodings",
+      "description": "Glossary category for Job Role Encodings."
+    },
+    {
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/categories/employee-payroll-register-2026-08-01-to-2026-08-14",
+      "display_name": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "description": "Glossary category for Employee Payroll Register (2026-08-01 to 2026-08-14)."
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term_id": "routine-food-safety-inspection",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/routine-food-safety-inspection",
+      "display_name": "Routine Food Safety Inspection",
+      "description": "Official County Health Department evaluation of cafe food handling, cold storage, and sanitation.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "cold-holding-threshold",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/cold-holding-threshold",
+      "display_name": "Cold-Holding Threshold",
+      "description": "Dairy and perishable cold storage must maintain `<= 41\u00b0F`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "date-marking-sop",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/date-marking-sop",
+      "display_name": "Date-Marking SOP",
+      "description": "Open bulk perishables require a 7-day open-date label applied upon opening.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "on-site-corrective-action",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/on-site-corrective-action",
+      "display_name": "On-Site Corrective Action",
+      "description": "Remediation executed and verified by the inspector prior to report sign-off.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "overall-inspection-score",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/overall-inspection-score",
+      "display_name": "Overall Inspection Score",
+      "description": "`100 - SUM(Deducted Points)` = `100 - 6 = 94` (Grade A).",
+      "category": "Inspection Scoring & Thresholds",
+      "category_id": "inspection-scoring-thresholds",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "dairy-cooler-thermal-limit",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dairy-cooler-thermal-limit",
+      "display_name": "Dairy Cooler Thermal Limit",
+      "description": "Target `<= 41\u00b0F`; observed `42\u00b0F` at Register 1 under-counter cooler (`+1\u00b0F` variance, `-2` points), remediated to `38\u00b0F`.",
+      "category": "Inspection Scoring & Thresholds",
+      "category_id": "inspection-scoring-thresholds",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "open-date-window",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/open-date-window",
+      "display_name": "Open-Date Window",
+      "description": "`Open Date + 7 days` maximum hold time for open bulk oat milk cartons (`-2` points per unlabeled open container).",
+      "category": "Inspection Scoring & Thresholds",
+      "category_id": "inspection-scoring-thresholds",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "f-01",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/f-01",
+      "display_name": "F-01",
+      "description": "Register 1 (`registers`) | Observation: Under-counter dairy cooler thermometer reading `42\u00b0F` instead of `<= 41\u00b0F`. | Deducted Points: `-2` | Counts Toward Deduction: Yes | Immediate On-Site Corrective Action: Thermostat recalibrated on site and verified at `38\u00b0F`.",
+      "category": "Inspection Findings & Corrective Encodings",
+      "category_id": "inspection-findings-corrective-encodings",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "f-02",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/f-02",
+      "display_name": "F-02",
+      "description": "Three-compartment sink / dish area | Observation: Quaternary ammonium sanitizer test strips stored in a damp container. | Deducted Points: `-2` | Counts Toward Deduction: Yes | Immediate On-Site Corrective Action: Replaced with a sealed dry test strip kit mounted on the wall rack.",
+      "category": "Inspection Findings & Corrective Encodings",
+      "category_id": "inspection-findings-corrective-encodings",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "f-03",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/f-03",
+      "display_name": "F-03",
+      "description": "Espresso bar cold drawer | Observation: One open bulk oat milk carton missing its 7-day open-date label. | Deducted Points: `-2` | Counts Toward Deduction: Yes | Immediate On-Site Corrective Action: Carton immediately labeled with open date `2026-08-10`; barista shift leads (`employees` / `shift_assignments`) briefed on date-marking SOP.",
+      "category": "Inspection Findings & Corrective Encodings",
+      "category_id": "inspection-findings-corrective-encodings",
+      "kind": "term",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "rule-registers",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/rule-registers",
+      "display_name": "Rule: registers",
+      "description": "The database contains 2 `registers`, 8 `employees`, 56 `shift_assignments` (`2026-08-01` to `2026-08-14`), 16 `menu_items`, 3 `suppliers`, and 2,204 `receipts` ($20,521.42 gross revenue through `2026-08-10`), none of which log health inspection deductions.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "governance_rule",
+      "source_doc": "cafe_countyhealthinspection_doc_cafe_health_inspection_report"
+    },
+    {
+      "term_id": "primary-espresso-machine-failure",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/primary-espresso-machine-failure",
+      "display_name": "Primary Espresso Machine Failure",
+      "description": "Grouphead pressure valve and boiler heating element failure on `2026-08-05`.",
+      "category": "Incident Terminology & Specifications",
+      "category_id": "incident-terminology-specifications",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "morning-downtime-window",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/morning-downtime-window",
+      "display_name": "Morning Downtime Window",
+      "description": "`07:00` to `10:00` (exactly 3.0 hours of outage during the `opening` shift).",
+      "category": "Incident Terminology & Specifications",
+      "category_id": "incident-terminology-specifications",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "emergency-repair-invoice",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/emergency-repair-invoice",
+      "display_name": "Emergency Repair Invoice",
+      "description": "$420.00 ($420.0) emergency technician repair expenditure.",
+      "category": "Incident Terminology & Specifications",
+      "category_id": "incident-terminology-specifications",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "reporting-authority",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/reporting-authority",
+      "display_name": "Reporting Authority",
+      "description": "Hannah Gallagher (`employee_id = 3`, `job_role = 'shift lead'`), who logged the incident and coordinated the repair during `shift_id = 9`.",
+      "category": "Incident Terminology & Specifications",
+      "category_id": "incident-terminology-specifications",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "incident-downtime-hours",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/incident-downtime-hours",
+      "display_name": "Incident Downtime Hours",
+      "description": "`3.0` hours (`07:00` to `10:00`), overlapping `shift_assignments` where `business_date = '2026-08-05'` and `shift_name = 'opening'` (`05:30` to `10:00`).",
+      "category": "Shift & Financial Metrics",
+      "category_id": "shift-financial-metrics",
+      "kind": "metric_formula",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "emergency-maintenance-cost",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/emergency-maintenance-cost",
+      "display_name": "Emergency Maintenance Cost",
+      "description": "`$420.00` ($420.0), deducted as an off-ledger operational expense for `2026-08-05` outside of `receipts` ($9,646.81 across 1,090 records) and `daily_sales_summary` ($7,420.81 across 4 records through `2026-08-04`).",
+      "category": "Shift & Financial Metrics",
+      "category_id": "shift-financial-metrics",
+      "kind": "metric_formula",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "on-duty-opening-labor-rate",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/on-duty-opening-labor-rate",
+      "display_name": "On-Duty Opening Labor Rate",
+      "description": "`$21.00`/hr (`hourly_rate = 21.0`) for `employee_id = 3` (Hannah Gallagher) plus `$17.50`/hr (`hourly_rate = 17.5`) for `employee_id = 7` (Marcus Vance).",
+      "category": "Shift & Financial Metrics",
+      "category_id": "shift-financial-metrics",
+      "kind": "metric_formula",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "term-9",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-9",
+      "display_name": "9",
+      "description": "`opening` | Window (`shift_start`\u2013`shift_end`): `05:30`\u2013`10:00` | register_id: `1` | employee_id` & `full_name: `3` \u2014 Hannah Gallagher | job_role` (`hourly_rate`): `shift lead` (`21.0`) | Incident Role: Logged incident & coordinated repair",
+      "category": "Day 5 Shift Roster Encodings (`2026-08-05`)",
+      "category_id": "day-5-shift-roster-encodings-2026-08-05",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "term-10",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-10",
+      "display_name": "10",
+      "description": "`opening` | Window (`shift_start`\u2013`shift_end`): `05:30`\u2013`10:00` | register_id: `2` | employee_id` & `full_name: `7` \u2014 Marcus Vance | job_role` (`hourly_rate`): `barista` (`17.5`) | Incident Role: On-duty opening barista during outage",
+      "category": "Day 5 Shift Roster Encodings (`2026-08-05`)",
+      "category_id": "day-5-shift-roster-encodings-2026-08-05",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "term-37",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-37",
+      "display_name": "37",
+      "description": "`closing` | Window (`shift_start`\u2013`shift_end`): `10:00`\u2013`14:30` | register_id: `1` | employee_id` & `full_name: `3` \u2014 Hannah Gallagher | job_role` (`hourly_rate`): `shift lead` (`21.0`) | Incident Role: Post-repair closing lead",
+      "category": "Day 5 Shift Roster Encodings (`2026-08-05`)",
+      "category_id": "day-5-shift-roster-encodings-2026-08-05",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "term-38",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-38",
+      "display_name": "38",
+      "description": "`closing` | Window (`shift_start`\u2013`shift_end`): `10:00`\u2013`14:30` | register_id: `2` | employee_id` & `full_name: `7` \u2014 Marcus Vance | job_role` (`hourly_rate`): `barista` (`17.5`) | Incident Role: Post-repair closing barista",
+      "category": "Day 5 Shift Roster Encodings (`2026-08-05`)",
+      "category_id": "day-5-shift-roster-encodings-2026-08-05",
+      "kind": "term",
+      "source_doc": "cafe_espressomachinebreakdown_doc_cafe_espresso_machine_incident_report"
+    },
+    {
+      "term_id": "milk-choice",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/milk-choice",
+      "display_name": "milk_choice",
+      "description": "Nullable `TEXT` column added via `ALTER TABLE receipt_lines ADD COLUMN milk_choice TEXT` with no `DEFAULT` and no `CHECK` constraint.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "oat-soy-upcharge",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/oat-soy-upcharge",
+      "display_name": "oat_soy_upcharge",
+      "description": "Fixed $0.70 surcharge embedded directly into `receipt_lines.unit_price` for `'oat'` and `'soy'` selections; `menu_items.menu_price` is unchanged.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "zero-backfill-policy",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zero-backfill-policy",
+      "display_name": "Zero-Backfill Policy",
+      "description": "All 3,071 historical `receipt_lines` from Days 1\u20137 (`receipts.business_date < '2026-08-08'`) are never backfilled and retain `milk_choice IS NULL`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "regular-beverage-unit-price",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/regular-beverage-unit-price",
+      "display_name": "Regular Beverage Unit Price",
+      "description": "`menu_items.menu_price` WHERE `menu_items.is_beverage = 1` AND `receipt_lines.milk_choice = 'regular'`.",
+      "category": "Pricing & Discount Formulas",
+      "category_id": "pricing-discount-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "upcharged-beverage-unit-price",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/upcharged-beverage-unit-price",
+      "display_name": "Upcharged Beverage Unit Price",
+      "description": "`menu_items.menu_price + 0.70` WHERE `menu_items.is_beverage = 1` AND `receipt_lines.milk_choice IN ('oat', 'soy')`.",
+      "category": "Pricing & Discount Formulas",
+      "category_id": "pricing-discount-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "loyalty-discount-amount",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/loyalty-discount-amount",
+      "display_name": "Loyalty Discount Amount",
+      "description": "`ROUND(0.10 * receipt_lines.unit_price * receipt_lines.quantity, 2)` for 10% loyalty beverage discounts (computed after the $0.70 upcharge is embedded in `unit_price`).",
+      "category": "Pricing & Discount Formulas",
+      "category_id": "pricing-discount-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "line-total",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/line-total",
+      "display_name": "Line Total",
+      "description": "`ROUND(receipt_lines.unit_price * receipt_lines.quantity - receipt_lines.discount_amount, 2)`.",
+      "category": "Pricing & Discount Formulas",
+      "category_id": "pricing-discount-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "regular",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/regular",
+      "display_name": "'regular'",
+      "description": "Standard dairy milk (`menu_items.is_beverage = 1`, `business_date >= '2026-08-08'`). | Counts toward $0.70 upcharge: No",
+      "category": "Milk Choice Encodings",
+      "category_id": "milk-choice-encodings",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "oat",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/oat",
+      "display_name": "'oat'",
+      "description": "Oat milk customization (`menu_items.is_beverage = 1`, `business_date >= '2026-08-08'`). | Counts toward $0.70 upcharge: Yes",
+      "category": "Milk Choice Encodings",
+      "category_id": "milk-choice-encodings",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "soy",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/soy",
+      "display_name": "'soy'",
+      "description": "Soy milk customization (`menu_items.is_beverage = 1`, `business_date >= '2026-08-08'`). | Counts toward $0.70 upcharge: Yes",
+      "category": "Milk Choice Encodings",
+      "category_id": "milk-choice-encodings",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "null",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/null",
+      "display_name": "NULL",
+      "description": "Food/pastry lines (`menu_items.is_beverage = 0`) on all dates, plus all 3,071 pre-launch `receipt_lines` (`business_date < '2026-08-08'`). | Counts toward $0.70 upcharge: No",
+      "category": "Milk Choice Encodings",
+      "category_id": "milk-choice-encodings",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "oat-soy-share-denominator",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/oat-soy-share-denominator",
+      "display_name": "Oat/Soy Share Denominator",
+      "description": "Computing `'oat'`/`'soy'` share across the 14-day window (`2026-08-01` to `2026-08-14`) understates share if pre-launch `NULL` beverage lines are included; always filter to `receipts.business_date >= '2026-08-08'` AND `menu_items.is_beverage = 1`.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "unit-price-comparisons",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/unit-price-comparisons",
+      "display_name": "Unit Price Comparisons",
+      "description": "Pre/post-launch `receipt_lines.unit_price` comparisons for beverages must adjust for the $0.70 upcharge baked into `unit_price` when `milk_choice IN ('oat', 'soy')`.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "pre-launch-snapshot",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/pre-launch-snapshot",
+      "display_name": "Pre-Launch Snapshot",
+      "description": "`__snapshot_receipt_lines_v1` preserves the exact 3,071 pre-launch rows ($13,949.00 gross) prior to `2026-08-08`.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "term",
+      "source_doc": "cafe_launchdrinkcustomization_doc_cafe_drink_customization_launch_memo"
+    },
+    {
+      "term_id": "beverage-item",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/beverage-item",
+      "display_name": "Beverage Item",
+      "description": "Row in `menu_items` where `is_beverage = 1`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "specialty-drink",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/specialty-drink",
+      "display_name": "Specialty Drink",
+      "description": "Row in `menu_items` where `menu_line = 'Latte & Specialty Drinks'`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "milk-frothing-allowance",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/milk-frothing-allowance",
+      "display_name": "Milk Frothing Allowance",
+      "description": "Fixed $0.35 deduction per specialty drink line on settled sales (`ZREL`).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "dial-in-shot",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dial-in-shot",
+      "display_name": "Dial-in Shot",
+      "description": "Espresso grinder calibration shot rung up between 5:30 AM and 6:00 AM under status `ZDIAL`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "shift-drink",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/shift-drink",
+      "display_name": "Shift Drink",
+      "description": "Complimentary barista beverage rung up at 10:00 AM under status `ZCOMP`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "net-pour-margin",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/net-pour-margin",
+      "display_name": "Net Pour Margin",
+      "description": "`SUM(receipt_lines.line_total)` for items with `menu_items.is_beverage = 1` on `'ZREL'` receipts \u2212 (`0.35` \u00d7 `COUNT(receipt_lines)` on `'ZREL'` receipts joined to `menu_items` where `menu_items.menu_line = 'Latte & Specialty Drinks'`) \u2212 `SUM(menu_items.menu_price * receipt_lines.quantity)` for items with `menu_items.is_beverage = 1` on `'ZDIAL'` receipts.",
+      "category": "Executive KPIs (`daily_sales_summary`)",
+      "category_id": "executive-kpis-daily-sales-summary",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "dial-in-wastage-allowance",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dial-in-wastage-allowance",
+      "display_name": "Dial-in Wastage Allowance",
+      "description": "`SUM(menu_items.menu_price * receipt_lines.quantity)` for items with `menu_items.is_beverage = 1` on `'ZDIAL'` receipts.",
+      "category": "Executive KPIs (`daily_sales_summary`)",
+      "category_id": "executive-kpis-daily-sales-summary",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "shift-comp-ratio",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/shift-comp-ratio",
+      "display_name": "Shift Comp Ratio",
+      "description": "`CAST(COUNT(receipt_lines on 'ZCOMP' receipts where menu_items.is_beverage = 1) AS REAL) / COUNT(receipt_lines on 'ZREL' receipts where menu_items.is_beverage = 1)`.",
+      "category": "Executive KPIs (`daily_sales_summary`)",
+      "category_id": "executive-kpis-daily-sales-summary",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "zrel",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zrel",
+      "display_name": "'ZREL'",
+      "description": "Settled guest sale; `payment_method` in (`'Cash'`, `'Card'`, `'Mobile Pay'`). | Counts toward settled sales: Yes",
+      "category": "Receipt Status Encodings (`receipts.status_code`)",
+      "category_id": "receipt-status-encodings-receipts-status-code",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "zvoid",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zvoid",
+      "display_name": "'ZVOID'",
+      "description": "Guest receipt cancelled before payment; retains `receipt_lines` and computed `subtotal`, `tax_amount`, `total_amount`, with `payment_method = NULL`. | Counts toward settled sales: No",
+      "category": "Receipt Status Encodings (`receipts.status_code`)",
+      "category_id": "receipt-status-encodings-receipts-status-code",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "zdial",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zdial",
+      "display_name": "'ZDIAL'",
+      "description": "Grinder calibration shot (5:30 AM\u20136:00 AM); `subtotal = 0.0`, `tax_amount = 0.0`, `total_amount = 0.0`, `payment_method = NULL`. | Counts toward settled sales: No",
+      "category": "Receipt Status Encodings (`receipts.status_code`)",
+      "category_id": "receipt-status-encodings-receipts-status-code",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "zcomp",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zcomp",
+      "display_name": "'ZCOMP'",
+      "description": "Barista shift drink (10:00 AM); `subtotal = 0.0`, `tax_amount = 0.0`, `total_amount = 0.0`, `payment_method = NULL`. | Counts toward settled sales: No",
+      "category": "Receipt Status Encodings (`receipts.status_code`)",
+      "category_id": "receipt-status-encodings-receipts-status-code",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "rule-zvoid",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/rule-zvoid",
+      "display_name": "Rule: 'ZVOID'",
+      "description": "`'ZVOID'` receipts retain non-zero `subtotal`, `tax_amount`, and `total_amount`; always filter by `status_code = 'ZREL'` for guest revenue.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "governance_rule",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_business_glossary"
+    },
+    {
+      "term_id": "settled-receipt",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/settled-receipt",
+      "display_name": "Settled Receipt",
+      "description": "A row in `receipts` where `status_code = 'ZREL'` and `payment_method` is populated.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "counter-cancellation",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/counter-cancellation",
+      "display_name": "Counter Cancellation",
+      "description": "An order cancelled at the counter before tendering payment, marked `status_code = 'ZVOID'` with `payment_method` as `NULL`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "daily-closing",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/daily-closing",
+      "display_name": "Daily Closing",
+      "description": "The 2:00 PM procedure reconciling each of the 2 rows in `registers` (`register_id` 1 and 2) separately in `register_reconciliations`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "physical-count",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/physical-count",
+      "display_name": "Physical Count",
+      "description": "The actual physical drawer cash counted at 2:00 PM, recorded in `register_reconciliations.cash_counted`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "recognized-revenue-total-sales",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/recognized-revenue-total-sales",
+      "display_name": "Recognized Revenue (`total_sales`)",
+      "description": "`SUM(total_amount)` from `receipts` WHERE `status_code = 'ZREL'`. Excludes `status_code = 'ZVOID'`.",
+      "category": "Metrics & Formulas",
+      "category_id": "metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "expected-cash-cash-expected",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/expected-cash-cash-expected",
+      "display_name": "Expected Cash (`cash_expected`)",
+      "description": "`SUM(total_amount)` from `receipts` for a given `register_id` and `business_date` WHERE `status_code = 'ZREL'` AND `payment_method = 'Cash'`.",
+      "category": "Metrics & Formulas",
+      "category_id": "metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "drawer-variance-over-short",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/drawer-variance-over-short",
+      "display_name": "Drawer Variance (`over_short`)",
+      "description": "`ROUND(cash_counted - cash_expected, 2)` in `register_reconciliations`, evaluated per `register_id` (1 and 2) at the 2:00 PM closing.",
+      "category": "Metrics & Formulas",
+      "category_id": "metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "status-code",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/status-code",
+      "display_name": "status_code",
+      "description": "`'ZREL'` | Meaning: Settled receipt; payment tendered. | Counts Toward Revenue & Cash: Yes",
+      "category": "Status & Payment Encodings",
+      "category_id": "status-payment-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "status-code-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/status-code-2",
+      "display_name": "status_code",
+      "description": "`'ZVOID'` | Meaning: Guest cancelled at counter before payment. | Counts Toward Revenue & Cash: No",
+      "category": "Status & Payment Encodings",
+      "category_id": "status-payment-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "payment-method",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/payment-method",
+      "display_name": "payment_method",
+      "description": "`'Cash'` | Meaning: Physical cash tendered at register. | Counts Toward Revenue & Cash: Yes (included in `cash_expected`)",
+      "category": "Status & Payment Encodings",
+      "category_id": "status-payment-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "payment-method-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/payment-method-2",
+      "display_name": "payment_method",
+      "description": "`NULL` | Meaning: Unpaid counter cancellation (`'ZVOID'`). | Counts Toward Revenue & Cash: No",
+      "category": "Status & Payment Encodings",
+      "category_id": "status-payment-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "rule-status-code-zvoid",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/rule-status-code-zvoid",
+      "display_name": "Rule: status_code = 'ZVOID'",
+      "description": "Audit Trail Preservation:** Receipts with `status_code = 'ZVOID'` retain all rung-up rows in `receipt_lines` and keep non-zero `subtotal`, `tax_amount`, and `total_amount` in `receipts`. Queries summing `receipts` or `receipt_lines` without filtering `status_code = 'ZREL'` will overstate `total_sales` and item volumes.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "governance_rule",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "rule-status-code-zrel",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/rule-status-code-zrel",
+      "display_name": "Rule: status_code = 'ZREL'",
+      "description": "Cash Filtering:** Only receipts with both `status_code = 'ZREL'` and `payment_method = 'Cash'` contribute to `cash_expected`.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "governance_rule",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_cash_handling_and_void_policy"
+    },
+    {
+      "term_id": "founding-member",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/founding-member",
+      "display_name": "Founding Member",
+      "description": "One of the 100 initial records in `loyalty_members` enrolled on 2026-08-01.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "founding-staff",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/founding-staff",
+      "display_name": "Founding Staff",
+      "description": "One of the 8 initial records in `employees` hired on 2026-08-01.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "core-vendor",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/core-vendor",
+      "display_name": "Core Vendor",
+      "description": "One of the 3 supply partners recorded in `suppliers`.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "menu-line",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/menu-line",
+      "display_name": "Menu Line",
+      "description": "Product grouping in `menu_items` across 16 active items.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "settled-guest-subtotal",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/settled-guest-subtotal",
+      "display_name": "Settled Guest Subtotal",
+      "description": "Ticket amount after loyalty discounts, prior to tax application.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "mandatory-sales-tax",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/mandatory-sales-tax",
+      "display_name": "Mandatory Sales Tax",
+      "description": "8.5% state and local tax applied to settled guest subtotals (after loyalty discounts).",
+      "category": "Metrics & Formulas",
+      "category_id": "metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "menu-catalog-sum",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/menu-catalog-sum",
+      "display_name": "Menu Catalog Sum",
+      "description": "$74.50 total across all 16 `menu_items` records, yielding an average item price of $4.66.",
+      "category": "Metrics & Formulas",
+      "category_id": "metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "roster-horizon",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/roster-horizon",
+      "display_name": "Roster Horizon",
+      "description": "56 scheduled shifts in `shift_assignments` spanning 2026-08-01 to 2026-08-14.",
+      "category": "Metrics & Formulas",
+      "category_id": "metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "registers",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/registers",
+      "display_name": "registers",
+      "description": "`REG-01` | Meaning: Front Espresso Counter POS | Active in Baseline: Yes",
+      "category": "Operational Encodings",
+      "category_id": "operational-encodings",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "registers-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/registers-2",
+      "display_name": "registers",
+      "description": "`REG-02` | Meaning: Side Pastry & Drip Counter POS | Active in Baseline: Yes",
+      "category": "Operational Encodings",
+      "category_id": "operational-encodings",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "menu-items",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/menu-items",
+      "display_name": "menu_items",
+      "description": "`Espresso Classics` | Meaning: Core espresso line | Active in Baseline: Yes",
+      "category": "Operational Encodings",
+      "category_id": "operational-encodings",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "menu-items-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/menu-items-2",
+      "display_name": "menu_items",
+      "description": "`Latte & Specialty Drinks` | Meaning: Flavored and milk-based line | Active in Baseline: Yes",
+      "category": "Operational Encodings",
+      "category_id": "operational-encodings",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "menu-items-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/menu-items-3",
+      "display_name": "menu_items",
+      "description": "`Cold Brew & Iced` | Meaning: Chilled beverage line | Active in Baseline: Yes",
+      "category": "Operational Encodings",
+      "category_id": "operational-encodings",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "menu-items-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/menu-items-4",
+      "display_name": "menu_items",
+      "description": "`Bakery & Pastries` | Meaning: Food and baked goods line | Active in Baseline: Yes",
+      "category": "Operational Encodings",
+      "category_id": "operational-encodings",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "loyalty-members",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/loyalty-members",
+      "display_name": "loyalty_members",
+      "description": "`Bronze`, `Silver`, `Gold` | Meaning: Loyalty program tier encodings | Active in Baseline: Yes",
+      "category": "Operational Encodings",
+      "category_id": "operational-encodings",
+      "kind": "term",
+      "source_doc": "cafe_publishfoundinglibrary_doc_cafe_founding_charter"
+    },
+    {
+      "term_id": "net-pour-margin-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/net-pour-margin-2",
+      "display_name": "net_pour_margin",
+      "description": "Net beverage and food margin after loyalty discounts (`weekly_net_pour_margin_total` = $9,331.57; daily avg = $1,333.08).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "dial-in-wastage-allowance-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dial-in-wastage-allowance-2",
+      "display_name": "dial_in_wastage_allowance",
+      "description": "Permitted calibration wastage metric (`weekly_dial_in_wastage_allowance` = 142.0; daily avg = 20.29).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "shift-comp-ratio-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/shift-comp-ratio-2",
+      "display_name": "shift_comp_ratio",
+      "description": "Ratio of voided/comped tickets to released sales (`avg_shift_comp_ratio` = 0.0118).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "loyalty-discounts",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/loyalty-discounts",
+      "display_name": "loyalty_discounts",
+      "description": "Promotional reductions applied to member tickets (`weekly_loyalty_discounts` = $306.38).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "gross-subtotal",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/gross-subtotal",
+      "display_name": "Gross Subtotal",
+      "description": "$13,368.87 across 7 `daily_sales_summary` rows ($1,909.84 daily average).",
+      "category": "Weekly Sales & Metric Formulas",
+      "category_id": "weekly-sales-metric-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "tender-breakdown",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/tender-breakdown",
+      "display_name": "Tender Breakdown",
+      "description": "`weekly_card_sales` ($7,829.80) + `weekly_mobile_pay_sales` ($4,652.08) + `weekly_cash_sales` ($2,023.53) = $14,505.41.",
+      "category": "Weekly Sales & Metric Formulas",
+      "category_id": "weekly-sales-metric-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "register-over-short",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/register-over-short",
+      "display_name": "Register Over/Short",
+      "description": "`weekly_cash_counted` \u2212 `weekly_cash_expected` across `register_reconciliations`.",
+      "category": "Weekly Sales & Metric Formulas",
+      "category_id": "weekly-sales-metric-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "zrel-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zrel-2",
+      "display_name": "ZREL",
+      "description": "Released and settled receipt (1,423 weekly receipts). | Counts toward revenue: Yes",
+      "category": "Receipt Status Encodings",
+      "category_id": "receipt-status-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "zvoid-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zvoid-2",
+      "display_name": "ZVOID",
+      "description": "Voided receipt excluded from net sales (29 weekly receipts). | Counts toward revenue: No",
+      "category": "Receipt Status Encodings",
+      "category_id": "receipt-status-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "term-1",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-1",
+      "display_name": "1",
+      "description": "`REG1` | location: front counter left | weekly_cash_expected: $867.58 | weekly_cash_counted: $870.58 | weekly_over_short: $3.00",
+      "category": "Register Reconciliations (7 Days)",
+      "category_id": "register-reconciliations-7-days",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "term-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-2",
+      "display_name": "2",
+      "description": "`REG2` | location: front counter right | weekly_cash_expected: $1,155.95 | weekly_cash_counted: $1,153.20 | weekly_over_short: -$2.75",
+      "category": "Register Reconciliations (7 Days)",
+      "category_id": "register-reconciliations-7-days",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review"
+    },
+    {
+      "term_id": "net-pour-margin-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/net-pour-margin-3",
+      "display_name": "net_pour_margin",
+      "description": "Net beverage and food margin after loyalty discounts (`weekly_net_pour_margin_total` = $9,331.57; daily avg = $1,333.08).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "dial-in-wastage-allowance-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dial-in-wastage-allowance-3",
+      "display_name": "dial_in_wastage_allowance",
+      "description": "Permitted calibration wastage metric (`weekly_dial_in_wastage_allowance` = 142.0; daily avg = 20.29).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "shift-comp-ratio-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/shift-comp-ratio-3",
+      "display_name": "shift_comp_ratio",
+      "description": "Ratio of voided/comped tickets to released sales (`avg_shift_comp_ratio` = 0.0118).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "loyalty-discounts-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/loyalty-discounts-2",
+      "display_name": "loyalty_discounts",
+      "description": "Promotional reductions applied to member tickets (`weekly_loyalty_discounts` = $306.38).",
+      "category": "Terminology & KPIs",
+      "category_id": "terminology-kpis",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "gross-subtotal-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/gross-subtotal-2",
+      "display_name": "Gross Subtotal",
+      "description": "$13,368.87 across 7 `daily_sales_summary` rows ($1,909.84 daily average).",
+      "category": "Weekly Sales & Metric Formulas",
+      "category_id": "weekly-sales-metric-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "tender-breakdown-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/tender-breakdown-2",
+      "display_name": "Tender Breakdown",
+      "description": "`weekly_card_sales` ($7,829.80) + `weekly_mobile_pay_sales` ($4,652.08) + `weekly_cash_sales` ($2,023.53) = $14,505.41.",
+      "category": "Weekly Sales & Metric Formulas",
+      "category_id": "weekly-sales-metric-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "register-over-short-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/register-over-short-2",
+      "display_name": "Register Over/Short",
+      "description": "`weekly_cash_counted` \u2212 `weekly_cash_expected` across `register_reconciliations`.",
+      "category": "Weekly Sales & Metric Formulas",
+      "category_id": "weekly-sales-metric-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "zrel-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zrel-3",
+      "display_name": "ZREL",
+      "description": "Released and settled receipt (1,423 weekly receipts). | Counts toward revenue: Yes",
+      "category": "Receipt Status Encodings",
+      "category_id": "receipt-status-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "zvoid-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zvoid-3",
+      "display_name": "ZVOID",
+      "description": "Voided receipt excluded from net sales (29 weekly receipts). | Counts toward revenue: No",
+      "category": "Receipt Status Encodings",
+      "category_id": "receipt-status-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "term-1-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-1-2",
+      "display_name": "1",
+      "description": "`REG1` | location: front counter left | weekly_cash_expected: $867.58 | weekly_cash_counted: $870.58 | weekly_over_short: $3.00",
+      "category": "Register Reconciliations (7 Days)",
+      "category_id": "register-reconciliations-7-days",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "term-2-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-2-2",
+      "display_name": "2",
+      "description": "`REG2` | location: front counter right | weekly_cash_expected: $1,155.95 | weekly_cash_counted: $1,153.20 | weekly_over_short: -$2.75",
+      "category": "Register Reconciliations (7 Days)",
+      "category_id": "register-reconciliations-7-days",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_07"
+    },
+    {
+      "term_id": "net-pour-margin-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/net-pour-margin-4",
+      "display_name": "net_pour_margin",
+      "description": "Daily gross beverage and food margin after standard pour cost (`weekly_net_pour_margin_total` = $10,925.50).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "dial-in-wastage-allowance-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dial-in-wastage-allowance-4",
+      "display_name": "dial_in_wastage_allowance",
+      "description": "Permitted daily espresso calibration wastage (`weekly_dial_in_wastage_allowance` = $92.00).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "shift-comp-ratio-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/shift-comp-ratio-4",
+      "display_name": "shift_comp_ratio",
+      "description": "Ratio of comped/discounted value to gross sales across shifts (`avg_shift_comp_ratio` = 0.0106).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "milk-choice-2",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/milk-choice-2",
+      "display_name": "milk_choice",
+      "description": "Line-item modifier introduced for Week 2 (`2026-08-08` through `2026-08-14`); prior state captured in `__snapshot_receipt_lines_v1` (3,071 rows, $13,949.00).",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "weekly-sales-breakdown",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/weekly-sales-breakdown",
+      "display_name": "Weekly Sales Breakdown",
+      "description": "`weekly_gross_subtotal` = $14,958.15, `weekly_loyalty_discounts` = $330.15, `weekly_tax_total` = $1,271.49, and `weekly_total_sales` = $16,229.64.",
+      "category": "Week 2 Metrics & KPIs (2026-08-08 .. 2026-08-14)",
+      "category_id": "week-2-metrics-kpis-2026-08-08-2026-08-14",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "tender-breakdown-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/tender-breakdown-3",
+      "display_name": "Tender Breakdown",
+      "description": "`weekly_card_sales` = $9,009.50, `weekly_mobile_pay_sales` = $4,893.95, and `weekly_cash_sales` = $2,326.19.",
+      "category": "Week 2 Metrics & KPIs (2026-08-08 .. 2026-08-14)",
+      "category_id": "week-2-metrics-kpis-2026-08-08-2026-08-14",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "net-pour-margin-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/net-pour-margin-5",
+      "display_name": "Net Pour Margin",
+      "description": "`weekly_net_pour_margin_total` = $10,925.50 (`avg_daily_net_pour_margin` = $1,560.79 across `days_in_week` = 7).",
+      "category": "Week 2 Metrics & KPIs (2026-08-08 .. 2026-08-14)",
+      "category_id": "week-2-metrics-kpis-2026-08-08-2026-08-14",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "dial-in-wastage-allowance-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dial-in-wastage-allowance-5",
+      "display_name": "Dial-In Wastage Allowance",
+      "description": "`weekly_dial_in_wastage_allowance` = $92.00 (`avg_daily_dial_in_wastage_allowance` = $13.14).",
+      "category": "Week 2 Metrics & KPIs (2026-08-08 .. 2026-08-14)",
+      "category_id": "week-2-metrics-kpis-2026-08-08-2026-08-14",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "shift-comp-ratio-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/shift-comp-ratio-5",
+      "display_name": "Shift Comp Ratio",
+      "description": "`avg_shift_comp_ratio` = 0.0106.",
+      "category": "Week 2 Metrics & KPIs (2026-08-08 .. 2026-08-14)",
+      "category_id": "week-2-metrics-kpis-2026-08-08-2026-08-14",
+      "kind": "metric_formula",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "zrel-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zrel-4",
+      "display_name": "ZREL",
+      "description": "Released and settled receipt; `weekly_zrel_receipt_count` = 1,483 in Week 2. | Counts toward `total_sales: Yes",
+      "category": "Receipt Status & Register Encodings",
+      "category_id": "receipt-status-register-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "zvoid-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/zvoid-4",
+      "display_name": "ZVOID",
+      "description": "Voided receipt; `weekly_zvoid_receipt_count` = 31 in Week 2. | Counts toward `total_sales: No",
+      "category": "Receipt Status & Register Encodings",
+      "category_id": "receipt-status-register-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "term-1-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-1-3",
+      "display_name": "1",
+      "description": "`REG1` | location: front counter left | recon_days: 7 | weekly_cash_expected: $1,208.37 | weekly_cash_counted: $1,210.37 | weekly_over_short: $2.00",
+      "category": "Receipt Status & Register Encodings",
+      "category_id": "receipt-status-register-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "term-2-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-2-3",
+      "display_name": "2",
+      "description": "`REG2` | location: front counter right | recon_days: 7 | weekly_cash_expected: $1,117.82 | weekly_cash_counted: $1,119.57 | weekly_over_short: $1.75",
+      "category": "Receipt Status & Register Encodings",
+      "category_id": "receipt-status-register-encodings",
+      "kind": "status_code",
+      "source_doc": "cafe_publishweeklyoperationsreview_doc_weekly_operations_review_2026_08_14"
+    },
+    {
+      "term_id": "green-kg-in",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/green-kg-in",
+      "display_name": "green_kg_in",
+      "description": "Unroasted coffee batch charge weight in kilograms prior to roasting.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "roast-weight-loss-ratio",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/roast-weight-loss-ratio",
+      "display_name": "roast_weight_loss_ratio",
+      "description": "Proportion of batch mass lost to moisture evaporation and chaff shedding.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "roasted-kg-out",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/roasted-kg-out",
+      "display_name": "roasted_kg_out",
+      "description": "Finished roasted coffee yield in kilograms available for espresso service.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "cupping-score",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/cupping-score",
+      "display_name": "cupping_score",
+      "description": "Post-roast sensory quality evaluation score recorded for the batch.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "green-charge-green-kg-in",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/green-charge-green-kg-in",
+      "display_name": "Green Charge (`green_kg_in`)",
+      "description": "`11.69725880594801` kg (displays as `11.7` kg when rounded to one decimal place).",
+      "category": "Batch Metrics & Formulas",
+      "category_id": "batch-metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "roast-weight-loss-ratio-roast-weight-loss-ratio",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/roast-weight-loss-ratio-roast-weight-loss-ratio",
+      "display_name": "Roast Weight Loss Ratio (`roast_weight_loss_ratio`)",
+      "description": "`0.15` (15% moisture and chaff weight loss, giving an `85.0`% `roast_yield_pct`).",
+      "category": "Batch Metrics & Formulas",
+      "category_id": "batch-metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "roasted-yield-roasted-kg-out",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/roasted-yield-roasted-kg-out",
+      "display_name": "Roasted Yield (`roasted_kg_out`)",
+      "description": "`green_kg_in * (1 - roast_weight_loss_ratio)` = `11.69725880594801 * (1 - 0.15)` = `9.942669985055808` kg (rounded to `9.94` kg in summary logs).",
+      "category": "Batch Metrics & Formulas",
+      "category_id": "batch-metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "cupping-score-cupping-score",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/cupping-score-cupping-score",
+      "display_name": "Cupping Score (`cupping_score`)",
+      "description": "`85.3084959256969` (displays as `85.3` when rounded to one decimal place).",
+      "category": "Batch Metrics & Formulas",
+      "category_id": "batch-metrics-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "green-coffee",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/green-coffee",
+      "display_name": "green coffee",
+      "description": "1 | supplier_name: Highland Green Coffee Importers | contact_name: Tessa Lin | Counts as Roast Source: Yes",
+      "category": "Supplier Category Encodings",
+      "category_id": "supplier-category-encodings",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "dairy",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/dairy",
+      "display_name": "dairy",
+      "description": "2 | supplier_name: Meadowbrook Dairy | contact_name: Marcus Vance | Counts as Roast Source: No",
+      "category": "Supplier Category Encodings",
+      "category_id": "supplier-category-encodings",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "bakery",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/bakery",
+      "display_name": "bakery",
+      "description": "3 | supplier_name: Hearth & Crumb Artisan Bakery | contact_name: Elena Rostova | Counts as Roast Source: No",
+      "category": "Supplier Category Encodings",
+      "category_id": "supplier-category-encodings",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "no-database-roast-table",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/no-database-roast-table",
+      "display_name": "No database roast table",
+      "description": "This document is the sole official record of the Day 3 (2026-08-03) roast batch; no roast or cupping table exists in the database schema.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "unfiltered-join-propagation",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/unfiltered-join-propagation",
+      "display_name": "Unfiltered join propagation",
+      "description": "Joining batch metrics to `suppliers` without filtering on `category = 'green coffee'` (or `supplier_id = 1`) erroneously duplicates `green_kg_in` (`11.7`), `roasted_kg_out` (`9.94`), and `cupping_score` (`85.3`) across `dairy` and `bakery` rows.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "precision-vs-display-rounding",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/precision-vs-display-rounding",
+      "display_name": "Precision vs. display rounding",
+      "description": "Summary views round `green_kg_in` to `11.7`, `roasted_kg_out` to `9.94`, and `cupping_score` to `85.3`; downstream queries requiring exact precision must apply the unrounded constants (`11.69725880594801` and `85.3084959256969`) and the `green_kg_in * (1 - 0.15)` formula.",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "term",
+      "source_doc": "cafe_roastandcuphouseespresso_doc_cafe_roast_and_cupping_notes"
+    },
+    {
+      "term_id": "salaried-manager-hours",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/salaried-manager-hours",
+      "display_name": "salaried_manager_hours",
+      "description": "Fixed 80.0 hours per biweekly period assigned to the `store manager` role, which works no counter shifts.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "deduction-rate",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/deduction-rate",
+      "display_name": "deduction_rate",
+      "description": "Flat 18% (0.18) withholding rate applied to `gross_pay` for all employees.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "counter-shift",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/counter-shift",
+      "display_name": "Counter shift",
+      "description": "A row in `shift_assignments` allocated to `shift lead` or `barista` roles.",
+      "category": "Terminology",
+      "category_id": "terminology",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "hours",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/hours",
+      "display_name": "hours",
+      "description": "`SUM(shift_assignments.scheduled_hours)` for 2026-08-01 through 2026-08-14; overridden to `salaried_manager_hours` (80.0) when `employees.job_role = 'store manager'`.",
+      "category": "Payroll Formulas",
+      "category_id": "payroll-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "gross-pay",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/gross-pay",
+      "display_name": "gross_pay",
+      "description": "`hours * employees.hourly_rate`.",
+      "category": "Payroll Formulas",
+      "category_id": "payroll-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "deductions",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/deductions",
+      "display_name": "deductions",
+      "description": "`ROUND(gross_pay * 0.18, 2)`.",
+      "category": "Payroll Formulas",
+      "category_id": "payroll-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "net-pay",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/net-pay",
+      "display_name": "net_pay",
+      "description": "`gross_pay - deductions`.",
+      "category": "Payroll Formulas",
+      "category_id": "payroll-formulas",
+      "kind": "metric_formula",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "store-manager",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/store-manager",
+      "display_name": "store manager",
+      "description": "Salaried store manager (1 employee) | Counter shifts (`shift_assignments`): No (0 shifts; credited 80.0 hours) | Hourly rate: $28.00",
+      "category": "Job Role Encodings",
+      "category_id": "job-role-encodings",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "shift-lead",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/shift-lead",
+      "display_name": "shift lead",
+      "description": "Hourly supervisory lead (2 employees) | Counter shifts (`shift_assignments`): Yes (31 shifts total) | Hourly rate: $21.00",
+      "category": "Job Role Encodings",
+      "category_id": "job-role-encodings",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "barista",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/barista",
+      "display_name": "barista",
+      "description": "Hourly counter staff (5 employees) | Counter shifts (`shift_assignments`): Yes (25 shifts total) | Hourly rate: $17.50",
+      "category": "Job Role Encodings",
+      "category_id": "job-role-encodings",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-1-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-1-4",
+      "display_name": "1",
+      "description": "Simone Beaulieu | job_role: `store manager` | hourly_rate: $28.00 | shifts_scheduled: 0 | hours: 80.0 | gross_pay: $2,240.00 | deductions: $403.20 | net_pay: $1,836.80",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-2-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-2-4",
+      "display_name": "2",
+      "description": "Mateo Villanueva | job_role: `shift lead` | hourly_rate: $21.00 | shifts_scheduled: 16 | hours: 72.0 | gross_pay: $1,512.00 | deductions: $272.16 | net_pay: $1,239.84",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-3",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-3",
+      "display_name": "3",
+      "description": "Hannah Gallagher | job_role: `shift lead` | hourly_rate: $21.00 | shifts_scheduled: 15 | hours: 67.5 | gross_pay: $1,417.50 | deductions: $255.15 | net_pay: $1,162.35",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-4",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-4",
+      "display_name": "4",
+      "description": "Tariq Al-Mansoor | job_role: `barista` | hourly_rate: $17.50 | shifts_scheduled: 2 | hours: 9.0 | gross_pay: $157.50 | deductions: $28.35 | net_pay: $129.15",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-5",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-5",
+      "display_name": "5",
+      "description": "Devon Brooks | job_role: `barista` | hourly_rate: $17.50 | shifts_scheduled: 6 | hours: 27.0 | gross_pay: $472.50 | deductions: $85.05 | net_pay: $387.45",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-6",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-6",
+      "display_name": "6",
+      "description": "Chloe Lindqvist | job_role: `barista` | hourly_rate: $17.50 | shifts_scheduled: 4 | hours: 18.0 | gross_pay: $315.00 | deductions: $56.70 | net_pay: $258.30",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-7",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-7",
+      "display_name": "7",
+      "description": "Marcus Vance | job_role: `barista` | hourly_rate: $17.50 | shifts_scheduled: 6 | hours: 27.0 | gross_pay: $472.50 | deductions: $85.05 | net_pay: $387.45",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "term-8",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/term-8",
+      "display_name": "8",
+      "description": "Elena Rostova | job_role: `barista` | hourly_rate: $17.50 | shifts_scheduled: 7 | hours: 31.5 | gross_pay: $551.25 | deductions: $99.22 | net_pay: $452.03",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "total",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/total",
+      "display_name": "Total",
+      "description": "**8 employees** | job_role: \u2014 | hourly_rate: \u2014 | shifts_scheduled: **56** | hours: **332.0** | gross_pay: **$7,138.25** | deductions: **$1,284.88** | net_pay: **$5,853.37**",
+      "category": "Employee Payroll Register (2026-08-01 to 2026-08-14)",
+      "category_id": "employee-payroll-register-2026-08-01-to-2026-08-14",
+      "kind": "term",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    },
+    {
+      "term_id": "rule-deductions",
+      "name": "projects/synthcorp-sim/locations/us-central1/glossaries/cafe-assets-glossary/terms/rule-deductions",
+      "display_name": "Rule: deductions",
+      "description": "Company-wide `deductions` ($1,284.88) is the sum of per-employee rounded deductions (`ROUND(gross_pay * 0.18, 2)`), which differs by $0.01 from `ROUND(7138.25 * 0.18, 2)` ($1,284.89) due to `employee_id = 8` ($551.25 \u00d7 0.18 = $99.225 \u2192 $99.22).",
+      "category": "Reporting Caveats",
+      "category_id": "reporting-caveats",
+      "kind": "governance_rule",
+      "source_doc": "cafe_runbiweeklypayroll_doc_cafe_payroll_run_summary"
+    }
+  ]
+}
