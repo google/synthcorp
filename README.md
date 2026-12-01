@@ -90,4 +90,3 @@ This is not an officially supported Google product.
 ## 7. License
 
 This project is licensed under the Apache License, Version 2.0 - see the [LICENSE](LICENSE) file for details.
-EOF
